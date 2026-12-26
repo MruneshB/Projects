@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pause | Flutter screen-time app, live demo</title>
+    <meta name="description" content="Live web demo of Pause, a screen-time warning app built with Flutter." />
+    <link rel="icon" href="app/favicon.png" />
+    <style>
+      :root {
+        --bg: #0f1020;
+        --ink: #f3f3fa;
+        --muted: #a9acc4;
+        --accent: #8f8ff5;
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(2rem, 6vw, 5rem);
+        padding: 2rem;
+        background: radial-gradient(90% 70% at 75% 30%, #23245a 0%, var(--bg) 65%);
+      }
+      .about { max-width: 26rem; }
+      .eyebrow { margin: 0 0 0.8rem; font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+      h1 { margin: 0 0 0.6rem; font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1.05; letter-spacing: -0.03em; }
+      p { margin: 0 0 1rem; line-height: 1.55; color: var(--muted); }
+      .about p.lede { font-size: 1.1rem; color: #d9daea; }
+      ol { margin: 0 0 1.4rem; padding-left: 1.2rem; line-height: 1.7; color: #d9daea; }
+      .note { padding: 0.8rem 1rem; border-left: 3px solid var(--accent); background: rgb(255 255 255 / 0.05); border-radius: 0 10px 10px 0; font-size: 0.93rem; }
+      .links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.4rem; }
+      .links a { padding: 0.7rem 1.3rem; border-radius: 999px; font-weight: 600; text-decoration: none; color: #fff; background: #5b5bd6; }
+      .links a.quiet { background: transparent; border: 1px solid rgb(255 255 255 / 0.25); }
+      .links a:hover { filter: brightness(1.15); }
+      a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+      /* The phone */
+      .phone {
+        flex: none;
+        position: relative;
+        width: min(380px, 100%);
+        height: min(800px, calc(100vh - 4rem));
+        padding: 40px 12px 14px;
+        border-radius: 46px;
+        background: #05050a;
+        box-shadow: 0 0 0 2px #34364d, 0 30px 80px rgb(0 0 0 / 0.55);
+      }
+      .phone::before {
+        content: '';
+        position: absolute;
+        top: 15px;
+        left: 50%;
+        z-index: 1;
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: #1b1c2a;
+        transform: translateX(-50%);
+      }
+      .phone iframe { width: 100%; height: 100%; border: 0; border-radius: 8px 8px 32px 32px; background: #fff; display: block; }
+
+      /* On a real phone the demo simply fills the screen. */
+      @media (max-width: 820px) {
+        body { flex-direction: column; padding: 1.5rem 1rem; }
+        .phone { height: 780px; max-height: none; }
+      }
+      @media (max-width: 480px) {
+        body { padding: 0; gap: 0; }
+        .about { padding: 1.5rem 1.2rem; }
+        .phone { order: -1; width: 100%; height: 100vh; height: 100dvh; padding: 0; border-radius: 0; box-shadow: none; }
+        .phone::before { display: none; }
+        .phone iframe { border-radius: 0; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="about">
+      <p class="eyebrow">Flutter · live demo</p>
+      <h1>Pause</h1>
+      <p class="lede">A screen-time app that warns you before an app eats your day. This is the real Flutter app, running in your browser.</p>
+      <ol>
+        <li>Tap <strong>Simulate an hour</strong> to add an hour of phone use.</li>
+        <li>Watch the bars turn amber, then red, and the “time’s up” card appear.</li>
+        <li>Open an app to see its week, and change its daily limit.</li>
+      </ol>
+      <p class="note">A browser cannot read app usage, so the demo runs on made-up sample data. The Android build reads real usage and sends real notifications.</p>
+      <div class="links">
+        <a href="https://github.com/MruneshB/Projects/tree/main/05-Flutter-App-Usage-Warning">View the code</a>
+        <a class="quiet" href="https://github.com/MruneshB/Projects/raw/main/05-Flutter-App-Usage-Warning/release/pause.apk">Download APK</a>
+      </div>
+    </main>
+    <div class="phone">
+      <iframe src="app/" title="Pause app demo"></iframe>
+    </div>
+  </body>
+</html>
