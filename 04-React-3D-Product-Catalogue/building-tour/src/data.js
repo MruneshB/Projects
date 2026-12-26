@@ -1,86 +1,88 @@
-// Everything the page says about the building. Positions are in metres, in the model's
-// own space: x is left to right, y is up, z points out of the front door.
+// Everything the page says about the villa. The pictures themselves are rendered in Blender
+// (see blender/build_villa.py) and live in public/views, once by day and once by night.
 
-export const BUILDING = { name: 'Lumen House', place: 'A made-up building' }
+export const VILLA = { name: 'Lumen House', place: 'A made-up villa' }
 
-export const FLOOR_HEIGHT = 3.2
+/** How many pictures make up the fly-in from the garden to the front door. */
+export const FLY_FRAMES = 24
 
-/** One entry per stop of the tour, bottom to top. */
-export const FLOORS = [
-  {
-    id: 'lobby',
-    lift: 'G',
-    level: 'Ground floor',
-    title: 'The lobby',
-    text: 'Walk in under the canopy. A four-storey glass atrium brings daylight down to the front desk.',
-    facts: ['Double-height trees', 'Reception, 8 am to 8 pm', 'Step-free entrance'],
-    hotspots: [
-      { at: [0, 1.5, -3.4], title: 'Front desk', text: 'Parcels, visitor passes and room bookings are handled here.' },
-      { at: [3.9, 1.0, -0.4], title: 'Lounge', text: 'Two seating corners for guests who are waiting.' },
-    ],
-  },
-  {
-    id: 'cafe',
-    lift: '1',
-    level: 'First floor',
-    title: 'The café',
-    text: 'Coffee from seven in the morning. Six tables, a long oak counter and a view down into the atrium.',
-    facts: ['Seats 12', 'Open to visitors', 'Fresh bakes daily'],
-    hotspots: [
-      { at: [-2.4, 4.7, -3.6], title: 'Counter', text: 'Espresso machine, cake display and shelves of beans to take home.' },
-      { at: [1.4, 4.2, -0.2], title: 'Balcony tables', text: 'The front row looks straight out through the glass facade.' },
-    ],
-  },
-  {
-    id: 'studio',
-    lift: '2',
-    level: 'Second floor',
-    title: 'The studio',
-    text: 'A shared workspace for small teams: six desks, a meeting table and a wall screen.',
-    facts: ['6 desks', 'Meeting table for 6', 'Fibre internet'],
-    hotspots: [
-      { at: [-0.8, 7.7, -1.3], title: 'Desks', text: 'Each desk has a monitor, a task chair and a strip light overhead.' },
-      { at: [3.3, 7.5, -2.4], title: 'Meeting corner', text: 'Book it by the hour. The wall screen connects without cables.' },
-    ],
-  },
-  {
-    id: 'apartment',
-    lift: '3',
-    level: 'Third floor',
-    title: 'The apartment',
-    text: 'A one-bedroom home with an open kitchen and living room, finished in oak and sage.',
-    facts: ['72 m²', '1 bedroom', 'Fitted kitchen'],
-    hotspots: [
-      { at: [-3.0, 10.9, -4.6], title: 'Kitchen', text: 'Fitted units, a full-height fridge and a dining table for four.' },
-      { at: [3.6, 10.6, -3.6], title: 'Bedroom', text: 'A quiet room behind the living room wall, with a king-size bed.' },
-    ],
-  },
-  {
-    id: 'roof',
-    lift: 'R',
-    level: 'Rooftop',
-    title: 'The terrace',
-    text: 'The tour ends in the open air: a deck with loungers, planters and a pergola for long dinners.',
-    facts: ['Shared by residents', 'Pergola dining for 6', 'Evening lights'],
-    hotspots: [
-      { at: [3.3, 15.4, -1.8], title: 'Pergola', text: 'A dining table under timber slats and a string of lights.' },
-      { at: [-3.4, 13.5, -1.0], title: 'Sun deck', text: 'Two loungers facing the afternoon sun.' },
-    ],
-  },
+/** The lift buttons, top to bottom. Each one jumps to the first stop on that level. */
+export const LEVELS = [
+  { key: '1', label: '1', name: 'First floor' },
+  { key: 'G', label: 'G', name: 'Ground floor' },
+  { key: 'P', label: 'P', name: 'Garden and pool' },
 ]
 
 /**
- * The camera's route. "at" is the scroll position in sections (0 = the opening screen,
- * 1 = the lobby, 2 = the café and so on). Between two stops the camera glides in a
- * straight line, which takes it through the front door and then up the atrium. The lens
- * angle (fov, in degrees) is wider indoors, so a whole room fits.
+ * One entry per stop of the tour, in scroll order. "id" is also the name of the picture.
+ * Hotspot keys match the points listed in the Blender script, which works out where each
+ * one falls in its picture and saves that to public/views/hotspots.json.
  */
-export const CAMERA_PATH = [
-  { at: 0, position: [13, 8.5, 27], target: [0, 6.2, 0], fov: 50 },
-  { at: 0.6, position: [0, 1.9, 13], target: [0, 1.8, 0], fov: 55 },
-  { at: 1, position: [0, 1.75, 5.1], target: [0, 1.3, -3], fov: 58 },
-  { at: 2, position: [0, 5.1, 5.2], target: [0, 4.3, -3], fov: 58 },
-  { at: 3, position: [0, 8.3, 5.2], target: [0, 7.5, -3], fov: 58 },
-  { at: 4, position: [0, 11.5, 5.2], target: [0, 10.7, -3], fov: 58 },
-  { at: 5, position: [9, 18.5, 12], target: [0, 13.2, -1.5], fov: 50 },
+export const STOPS = [
+  {
+    id: 'living',
+    level: 'G',
+    title: 'The living room',
+    text: 'Step in from the terrace. One long room under a timber ceiling, with glass from floor to ceiling along the garden side.',
+    facts: ['Oak floor', 'Sliding glass wall', 'Open to the kitchen'],
+    hotspots: {
+      sofa: { title: 'Sofa', text: 'A deep three-seater facing the garden, with a round oak table in front.' },
+      art: { title: 'Painting', text: 'A three-metre canvas in terracotta and teal, lit from the ceiling.' },
+    },
+  },
+  {
+    id: 'kitchen',
+    level: 'G',
+    title: 'Kitchen and dining',
+    text: 'A stone island for breakfast, a table for six, and dark fitted units along the back wall.',
+    facts: ['Island with 3 stools', 'Dining for 6', 'Built-in oven'],
+    hotspots: {
+      island: { title: 'Island', text: 'A marble top that folds down both ends, with storage on the kitchen side.' },
+      shelf: { title: 'Open shelf', text: 'One oak shelf runs the length of the worktop, above a stone splashback.' },
+    },
+  },
+  {
+    id: 'hall',
+    level: 'G',
+    title: 'Hall and study',
+    text: 'Through the door from the living room: a desk by the garden, a wall of books, and the stairs up.',
+    facts: ['Floating oak stairs', 'Study desk', 'Built-in bookshelves'],
+    hotspots: {
+      stairs: { title: 'Stairs', text: 'Nineteen oak treads fixed to the side wall, with open space beneath.' },
+      desk: { title: 'Desk', text: 'A quiet place to work, looking out through the sliding glass.' },
+    },
+  },
+  {
+    id: 'bedroom',
+    level: '1',
+    title: 'The bedroom',
+    text: 'The upper floor is one calm room: a king-size bed against a slatted oak wall, and glass on two sides.',
+    facts: ['King-size bed', 'Balcony over the garden', 'Door to the roof terrace'],
+    hotspots: {
+      bed: { title: 'Bed', text: 'Linen bedding, two oak bedside tables and a leather bench at the foot.' },
+      void: { title: 'Stair landing', text: 'A glass guard runs around the opening, so light reaches the hall below.' },
+    },
+  },
+  {
+    id: 'terrace',
+    level: '1',
+    title: 'The roof terrace',
+    text: 'Step out of the bedroom onto a timber deck on the lower roof, with a corner sofa and a view of the pool.',
+    facts: ['Timber deck', 'Glass balustrade', 'Corner sofa'],
+    hotspots: {
+      lounge: { title: 'Outdoor lounge', text: 'A corner sofa around a low concrete table, sheltered by planters.' },
+      view: { title: 'Glass balustrade', text: 'A frameless glass guard keeps the view over the pool and garden open.' },
+    },
+  },
+  {
+    id: 'pool',
+    level: 'P',
+    title: 'Pool and garden',
+    text: 'The tour ends back outside: an eight-metre pool set into the stone terrace, with hedges all around.',
+    facts: ['8 m pool', 'Stone terrace', 'Private hedged garden'],
+    hotspots: {
+      water: { title: 'Pool', text: 'Tiled in pale teal and lit from under the water after dark.' },
+      loungers: { title: 'Sun loungers', text: 'Two timber loungers on the afternoon side of the pool.' },
+    },
+  },
 ]

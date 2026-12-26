@@ -1,9 +1,9 @@
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
-import { Suspense, useEffect, useRef, useState } from 'react'
-import { BUILDING, FLOORS } from './data.js'
-import Scene from './Scene.jsx'
+import { useEffect, useRef, useState } from 'react'
+import { LEVELS, STOPS, VILLA } from './data.js'
+import Stage from './Stage.jsx'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -11,7 +11,7 @@ const today = () => new Date().toISOString().slice(0, 10)
 
 /**
  * Turns the scroll position into a "section number" such as 1.4 (40% of the way from
- * section 1 to section 2). The 3D camera follows this number along its route.
+ * section 1 to section 2). The pictures follow this number.
  */
 function sectionProgress(sections) {
   const vh = window.innerHeight
@@ -78,9 +78,9 @@ function BookingDialog({ dialog, onClose }) {
           </label>
           <label>
             Most interested in
-            <select name="interest" defaultValue={FLOORS[3].title}>
-              {FLOORS.map((floor) => (
-                <option key={floor.id}>{floor.title}</option>
+            <select name="interest" defaultValue={STOPS[0].title}>
+              {STOPS.map((stop) => (
+                <option key={stop.id}>{stop.title}</option>
               ))}
             </select>
           </label>
@@ -98,6 +98,40 @@ function BookingDialog({ dialog, onClose }) {
   )
 }
 
+function Hotspots({ stop, spots }) {
+  const [open, setOpen] = useState(null)
+  // Close any open note when the tour moves to another stop.
+  const [shownFor, setShownFor] = useState(stop)
+  if (shownFor !== stop) {
+    setShownFor(stop)
+    setOpen(null)
+  }
+  if (stop < 0 || !spots) return null
+  const { id, hotspots } = STOPS[stop]
+
+  return Object.entries(hotspots).map(([key, spot]) => {
+    const [x, y] = spots[id]?.[key] ?? [-1, -1]
+    return (
+      <div key={`${id}-${key}`} className={`hotspot${open === key ? ' is-open' : ''}`} data-x={x} data-y={y}>
+        <button
+          type="button"
+          aria-expanded={open === key}
+          aria-label={`${spot.title}: show details`}
+          onClick={() => setOpen(open === key ? null : key)}
+        >
+          <span aria-hidden="true">+</span>
+        </button>
+        {open === key && (
+          <p role="status">
+            <strong>{spot.title}</strong>
+            {spot.text}
+          </p>
+        )}
+      </div>
+    )
+  })
+}
+
 export default function App() {
   const scroll = useRef({ section: 0 })
   const night = useRef(0)
@@ -106,8 +140,20 @@ export default function App() {
   const smooth = useRef(null)
   const hotspotLayer = useRef(null)
   const [nightValue, setNightValue] = useState(0)
-  // "stop" is the nearest section (0 = outside); "arrived" is true once the camera is close to it.
+  const [spots, setSpots] = useState(null)
+  // "stop" is the nearest section (0 = outside); "arrived" is true once the pictures have settled on it.
   const [tour, setTour] = useState({ stop: 0, arrived: true })
+
+  useEffect(() => {
+    let current = true
+    fetch('./views/hotspots.json')
+      .then((response) => response.json())
+      .then((data) => current && setSpots(data))
+      .catch(() => {}) // without the file the tour still works, just without hotspots
+    return () => {
+      current = false
+    }
+  }, [])
 
   useEffect(() => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -129,7 +175,7 @@ export default function App() {
       scroll.current.section = section
       const stop = Math.round(section)
       const arrived = Math.abs(section - stop) < 0.22
-      setTour((current) => (current.stop === stop && current.arrived === arrived ? current : { stop, arrived }))
+      setTour((now) => (now.stop === stop && now.arrived === arrived ? now : { stop, arrived }))
     }
     gsap.ticker.add(updateSection)
 
@@ -173,12 +219,12 @@ export default function App() {
     setNightValue(value)
   }
 
+  const currentLevel = tour.stop > 0 ? STOPS[tour.stop - 1].level : null
+
   return (
-    <div ref={page} className={nightValue > 50 ? 'is-night' : ''}>
+    <div ref={page}>
       <div className="stage">
-        <Suspense fallback={<p className="loading">Loading the building…</p>}>
-          <Scene scroll={scroll} night={night} floor={tour.arrived ? tour.stop - 1 : -1} layer={hotspotLayer} />
-        </Suspense>
+        <Stage scroll={scroll} night={night} layer={hotspotLayer} />
       </div>
 
       <header className="topbar">
@@ -190,11 +236,11 @@ export default function App() {
             goTo('top')
           }}
         >
-          {BUILDING.name}
+          {VILLA.name}
         </a>
         <span className="demo-tag">Demo</span>
         <label className="daynight">
-          <span className="sr-only">Time of day, from noon to night</span>
+          <span className="sr-only">Time of day, from afternoon to night</span>
           <span aria-hidden="true">☀</span>
           <input type="range" min="0" max="100" value={nightValue} onChange={(event) => setNight(Number(event.target.value))} />
           <span aria-hidden="true">☾</span>
@@ -205,31 +251,28 @@ export default function App() {
       </header>
 
       <nav className="lift" aria-label="Floors">
-        {[...FLOORS].reverse().map((floor) => {
-          const index = FLOORS.indexOf(floor) + 1
-          return (
-            <button
-              key={floor.id}
-              type="button"
-              className={tour.stop === index ? 'is-current' : ''}
-              aria-current={tour.stop === index ? 'true' : undefined}
-              aria-label={`Go to ${floor.level}: ${floor.title}`}
-              onClick={() => goTo(floor.id)}
-            >
-              {floor.lift}
-            </button>
-          )
-        })}
+        {LEVELS.map((level) => (
+          <button
+            key={level.key}
+            type="button"
+            className={currentLevel === level.key ? 'is-current' : ''}
+            aria-current={currentLevel === level.key ? 'true' : undefined}
+            aria-label={`Go to ${level.name}`}
+            onClick={() => goTo(STOPS.find((stop) => stop.level === level.key).id)}
+          >
+            {level.label}
+          </button>
+        ))}
       </nav>
 
       <main>
         <section id="top" className="panel" data-section>
           <div className="card" data-reveal>
-            <p className="eyebrow">{BUILDING.place} · 3D tour</p>
-            <h1>{BUILDING.name}</h1>
-            <p className="lede">Scroll to walk through the front door, then ride up through four floors to the roof.</p>
+            <p className="eyebrow">{VILLA.place} · 3D tour</p>
+            <h1>{VILLA.name}</h1>
+            <p className="lede">Scroll to cross the garden, walk in through the glass doors and look around both floors.</p>
             <div className="actions">
-              <button type="button" className="button" onClick={() => goTo(FLOORS[0].id)}>
+              <button type="button" className="button" onClick={() => goTo(STOPS[0].id)}>
                 Start the tour
               </button>
               <button type="button" className="button button-quiet" onClick={openBooking}>
@@ -240,19 +283,19 @@ export default function App() {
           </div>
         </section>
 
-        {FLOORS.map((floor, index) => (
-          <section key={floor.id} id={floor.id} className="panel" data-section>
+        {STOPS.map((stop, index) => (
+          <section key={stop.id} id={stop.id} className="panel" data-section>
             <div className="card" data-reveal>
-              <p className="eyebrow">{floor.level}</p>
-              <h2>{floor.title}</h2>
-              <p>{floor.text}</p>
+              <p className="eyebrow">{LEVELS.find((level) => level.key === stop.level).name}</p>
+              <h2>{stop.title}</h2>
+              <p>{stop.text}</p>
               <ul className="facts">
-                {floor.facts.map((fact) => (
+                {stop.facts.map((fact) => (
                   <li key={fact}>{fact}</li>
                 ))}
               </ul>
-              <p className="small">Tap a + in the room for details.</p>
-              {index === FLOORS.length - 1 && (
+              <p className="small">Tap a + in the picture for details.</p>
+              {index === STOPS.length - 1 && (
                 <button type="button" className="button" onClick={openBooking}>
                   Book a visit
                 </button>
@@ -262,13 +305,13 @@ export default function App() {
         ))}
       </main>
 
-      {/* The 3D hotspots are drawn into this layer, so their notes sit above the cards. */}
-      <div ref={hotspotLayer} className="hotspot-layer" />
+      {/* Hotspots sit in their own layer above the cards; the stage keeps them pinned to the picture. */}
+      <div ref={hotspotLayer} className="hotspot-layer">
+        <Hotspots stop={tour.arrived ? tour.stop - 1 : -1} spots={spots} />
+      </div>
 
       <footer>
-        <p>
-          {BUILDING.name} is a made-up building. Built by Mrunesh Babar as a 3D web demo.
-        </p>
+        <p>{VILLA.name} is a made-up villa. Modelled and rendered in Blender by Mrunesh Babar as a 3D web demo.</p>
       </footer>
 
       <BookingDialog dialog={dialog} onClose={() => smooth.current?.start()} />
