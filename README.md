@@ -4,7 +4,7 @@ Projects by Mrunesh Babar across front end, back end, databases, Zoho and Salesf
 
 | # | Project | Tech | Status |
 |---|---------|------|--------|
-| 1 | [Basic Front End Website](./01-Frontend-Website) | HTML, CSS, JavaScript | Planned |
+| 1 | [Wayfare: travel booking demo](./01-Frontend-Website) | HTML, CSS, JavaScript | Built |
 | 2 | [Backend Project](./02-Python-Backend) | Python | Planned |
 | 3 | [Database Project](./03-SQL-Database) | SQL | Planned |
 | 4 | [3D Product Catalogue](./04-React-3D-Product-Catalogue) | React | Planned |
