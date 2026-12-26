@@ -1,0 +1,345 @@
+:root {
+  --bg: #0d0e11;
+  --text: #f1efe9;
+  --muted: #a3a6ad;
+  --accent: #ff7a2f;
+  --line: rgba(255, 255, 255, 0.14);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(120% 90% at 70% 30%, #1d2027 0%, var(--bg) 60%) fixed;
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(3rem, 9vw, 7rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+h2 {
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* The 3D canvas sits behind the page and never blocks clicks. */
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem clamp(1rem, 5vw, 4rem);
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.demo-tag {
+  margin-right: auto;
+  padding: 0.1rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.cart {
+  text-decoration: none;
+}
+
+.cart-count {
+  display: inline-block;
+  min-width: 1.5rem;
+  padding: 0 0.4rem;
+  border-radius: 99px;
+  background: var(--accent);
+  color: #14100c;
+  font-weight: 700;
+  text-align: center;
+}
+
+main,
+.footer {
+  position: relative;
+  z-index: 1;
+}
+
+.panel {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: 6rem clamp(1rem, 5vw, 4rem);
+  position: relative;
+}
+
+.panel-right {
+  justify-content: flex-end;
+}
+
+.panel-bottom {
+  justify-content: center;
+  align-items: flex-end;
+  text-align: center;
+  padding-bottom: 12vh;
+}
+
+.copy {
+  width: min(100%, 27rem);
+  display: grid;
+  gap: 1.1rem;
+  justify-items: start;
+}
+
+.panel-bottom .copy {
+  width: min(100%, 36rem);
+  justify-items: center;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.lede {
+  color: var(--muted);
+  font-size: 1.2rem;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.85rem 1.6rem;
+  border: 0;
+  border-radius: 99px;
+  background: var(--accent);
+  color: #14100c;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  translate: -50% 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* Exploded view: a tall section with its text pinned while the parts move. */
+.layers {
+  height: 340vh;
+}
+
+.layers-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: 6rem clamp(1rem, 5vw, 4rem);
+}
+
+.layer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.2rem;
+  width: 100%;
+}
+
+.layer-list li {
+  padding: 0.6rem 0 0.6rem 1rem;
+  border-left: 2px solid var(--line);
+  opacity: 0.4;
+  transition: opacity 0.3s ease, border-color 0.3s ease;
+}
+
+.layer-list li.is-active {
+  opacity: 1;
+  border-color: var(--accent);
+}
+
+.layer-list h3 {
+  font-size: 1.1rem;
+}
+
+.layer-list p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.swatches {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.swatches legend {
+  padding: 0;
+  margin-bottom: 0.5rem;
+  color: var(--muted);
+}
+
+.swatches strong {
+  color: var(--text);
+}
+
+.swatch {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background: var(--swatch);
+  cursor: pointer;
+}
+
+.swatch[aria-pressed='true'] {
+  border-color: var(--text);
+  box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--accent);
+}
+
+.specs {
+  margin: 0;
+  width: 100%;
+}
+
+.specs div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.specs dt {
+  color: var(--muted);
+}
+
+.specs dd {
+  margin: 0;
+  text-align: right;
+}
+
+.price {
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 0.9rem;
+  min-height: 1.5em;
+}
+
+.footer {
+  padding: 1.5rem;
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* Phones: the keyboard keeps the top of the screen and the text moves below it. */
+@media (max-aspect-ratio: 1/1) {
+  .panel,
+  .layers-pin {
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding-top: 58vh;
+    padding-bottom: 3.5rem;
+  }
+
+  .panel-bottom {
+    text-align: left;
+  }
+
+  .panel-bottom .copy {
+    justify-items: start;
+  }
+
+  .copy {
+    gap: 0.7rem;
+  }
+
+  .layer-list li:not(.is-active) {
+    display: none;
+  }
+
+  .layer-list li {
+    min-height: 5.5rem;
+  }
+
+  .scroll-hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .layer-list li {
+    transition: none;
+  }
+}
