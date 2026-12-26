@@ -3,11 +3,15 @@
 
 SET search_path TO stockroom;
 
+-- Every routine below pins its own search_path, so it works (and cannot be hijacked)
+-- whatever schema the calling session happens to be using.
+
 -- ---------- Triggers on the stock ledger ----------
 
 -- Every new ledger row updates the balance. A movement that would take stock below zero is refused.
 CREATE FUNCTION apply_stock_movement() RETURNS trigger
-LANGUAGE plpgsql AS $$
+LANGUAGE plpgsql
+SET search_path = stockroom AS $$
 DECLARE
     v_on_hand int;
 BEGIN
@@ -40,7 +44,8 @@ CREATE TRIGGER trg_apply_stock_movement
 
 -- The ledger is append-only. A mistake is corrected with a new adjustment row, never by editing history.
 CREATE FUNCTION forbid_ledger_changes() RETURNS trigger
-LANGUAGE plpgsql AS $$
+LANGUAGE plpgsql
+SET search_path = stockroom AS $$
 BEGIN
     RAISE EXCEPTION 'The stock ledger is append-only: record an adjustment instead of changing history'
         USING ERRCODE = 'restrict_violation';
@@ -58,7 +63,8 @@ CREATE TRIGGER trg_ledger_no_truncate
 
 -- Lines can only change while their order is still editable: a draft purchase order or an open sales order.
 CREATE FUNCTION lock_finished_order_lines() RETURNS trigger
-LANGUAGE plpgsql AS $$
+LANGUAGE plpgsql
+SET search_path = stockroom AS $$
 DECLARE
     v_status text;
     v_id     int;
@@ -92,7 +98,8 @@ CREATE TRIGGER trg_lock_purchase_order_lines
 -- ---------- Audit trail for price and cost changes ----------
 
 CREATE FUNCTION audit_product_pricing() RETURNS trigger
-LANGUAGE plpgsql AS $$
+LANGUAGE plpgsql
+SET search_path = stockroom AS $$
 BEGIN
     INSERT INTO audit_log (table_name, row_id, action, old_row, new_row)
     VALUES ('products', NEW.product_id, 'price_change',
@@ -111,7 +118,8 @@ CREATE TRIGGER trg_audit_product_pricing
 
 -- Send a draft purchase order to the supplier.
 CREATE PROCEDURE place_purchase_order(p_po_id int, p_at timestamptz DEFAULT now())
-LANGUAGE plpgsql AS $$
+LANGUAGE plpgsql
+SET search_path = stockroom AS $$
 DECLARE
     v_status text;
 BEGIN
@@ -130,7 +138,8 @@ END $$;
 
 -- Receive a purchase order: every line becomes a receipt in the ledger.
 CREATE PROCEDURE receive_purchase_order(p_po_id int, p_at timestamptz DEFAULT now())
-LANGUAGE plpgsql AS $$
+LANGUAGE plpgsql
+SET search_path = stockroom AS $$
 DECLARE
     v_status    text;
     v_warehouse int;
@@ -158,7 +167,8 @@ END $$;
 -- Ship a sales order. It ships completely or not at all: if any line is short of stock,
 -- the error undoes the lines already taken, and the order stays open as a backorder.
 CREATE PROCEDURE ship_sales_order(p_so_id int, p_at timestamptz DEFAULT now())
-LANGUAGE plpgsql AS $$
+LANGUAGE plpgsql
+SET search_path = stockroom AS $$
 DECLARE
     v_status    text;
     v_warehouse int;
@@ -185,7 +195,8 @@ BEGIN
 END $$;
 
 CREATE PROCEDURE cancel_sales_order(p_so_id int)
-LANGUAGE plpgsql AS $$
+LANGUAGE plpgsql
+SET search_path = stockroom AS $$
 DECLARE
     v_status text;
 BEGIN
@@ -204,7 +215,8 @@ END $$;
 -- Move stock between warehouses. The two ledger rows succeed or fail together.
 CREATE PROCEDURE transfer_stock(
     p_product_id int, p_from_warehouse int, p_to_warehouse int, p_qty int, p_at timestamptz DEFAULT now())
-LANGUAGE plpgsql AS $$
+LANGUAGE plpgsql
+SET search_path = stockroom AS $$
 DECLARE
     v_reference text;
 BEGIN
@@ -227,7 +239,8 @@ END $$;
 CREATE FUNCTION record_stock_count(
     p_product_id int, p_warehouse_id int, p_counted int, p_at timestamptz DEFAULT now())
 RETURNS int
-LANGUAGE plpgsql AS $$
+LANGUAGE plpgsql
+SET search_path = stockroom AS $$
 DECLARE
     v_on_hand int;
 BEGIN
@@ -253,7 +266,8 @@ END $$;
 -- Safe to run repeatedly: stock already on order counts towards the level, so nothing is ordered twice.
 CREATE FUNCTION raise_reorder_pos(p_at timestamptz DEFAULT now())
 RETURNS int
-LANGUAGE plpgsql AS $$
+LANGUAGE plpgsql
+SET search_path = stockroom AS $$
 DECLARE
     v_pair  record;
     v_po_id int;
