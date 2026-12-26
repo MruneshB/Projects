@@ -3,8 +3,9 @@
 --
 -- Adds 400,000 synthetic ledger rows, runs the same stock-card query without and with
 -- idx_movements_product_warehouse_date, and shows both query plans.
--- Everything is rolled back at the end, so the database is left unchanged
--- (apart from a gap in the movement_id sequence, which is harmless).
+-- Everything is rolled back at the end, so the data is left unchanged (apart from a gap in
+-- the movement_id sequence, which is harmless). The final VACUUM hands back the space the
+-- rolled-back rows used. Run this file with psql, which sends one statement at a time.
 
 BEGIN;
 SET LOCAL search_path TO stockroom;
@@ -48,3 +49,5 @@ WHERE product_id = 7
 ORDER BY moved_at;
 
 ROLLBACK;
+
+VACUUM stockroom.stock_movements;
