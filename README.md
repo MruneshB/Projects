@@ -5,7 +5,7 @@ Projects by Mrunesh Babar across front end, back end, databases, Zoho and Salesf
 | # | Project | Tech | Status |
 |---|---------|------|--------|
 | 1 | [Wayfare: travel booking demo](./01-Frontend-Website) | HTML, CSS, JavaScript | Built |
-| 2 | [Backend Project](./02-Python-Backend) | Python | Planned |
+| 2 | [Expense Desk: expense and approval tracker](./02-Python-Backend) | Python, FastAPI, NiceGUI, SQLite | Built |
 | 3 | [Database Project](./03-SQL-Database) | SQL | Planned |
 | 4 | [3D Product Catalogue](./04-React-3D-Product-Catalogue) | React | Planned |
 | 5 | [App Usage Warning](./05-Flutter-App-Usage-Warning) | Flutter | Planned |
