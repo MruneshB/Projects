@@ -1,0 +1,510 @@
+:root {
+  --bg: #0b0d17;
+  --ink: #f2f3f8;
+  --muted: #a9afc3;
+  --violet: #8b7bff;
+  --mint: #7cf5c4;
+  --card: rgb(18 21 36 / 0.72);
+  --line: rgb(255 255 255 / 0.12);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0 0 0.6em;
+}
+
+h1,
+h2 {
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+h1 {
+  font-size: clamp(3rem, 9vw, 6.5rem);
+}
+
+h2 {
+  font-size: clamp(1.9rem, 4.4vw, 3.2rem);
+}
+
+h3 {
+  font-size: 1.08rem;
+}
+
+a {
+  color: inherit;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 3px;
+}
+
+section:focus {
+  outline: none;
+}
+
+/* The 3D scene fills the screen and stays put while the page scrolls over it. */
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(120% 90% at 70% 20%, #171a33 0%, var(--bg) 60%);
+}
+
+.progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 4;
+  height: 3px;
+  background: linear-gradient(90deg, var(--violet), var(--mint));
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* Top bar */
+.topbar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 5vw;
+  background: linear-gradient(rgb(11 13 23 / 0.85), transparent);
+}
+
+.brand {
+  font-size: 1.3rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.brand span {
+  color: var(--mint);
+}
+
+.topbar nav {
+  display: flex;
+  gap: 0.2rem;
+  padding: 0.25rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  backdrop-filter: blur(10px);
+}
+
+.topbar nav a {
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.topbar nav a:hover {
+  color: #fff;
+}
+
+.topbar nav .is-current {
+  background: rgb(255 255 255 / 0.12);
+  color: #fff;
+}
+
+/* Sections */
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+.panel {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 6.5rem 6vw 4rem;
+}
+
+.panel-right {
+  align-items: flex-end;
+}
+
+.column {
+  width: min(36rem, 100%);
+}
+
+.panel-wide .column {
+  width: min(46rem, 100%);
+}
+
+.eyebrow {
+  margin-bottom: 1rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mint);
+}
+
+.hero > div {
+  max-width: 44rem;
+}
+
+.tagline {
+  font-size: clamp(1.3rem, 2.6vw, 1.9rem);
+  font-weight: 600;
+  background: linear-gradient(90deg, #fff, #b9b1ff 60%, var(--mint));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.lede {
+  max-width: 32rem;
+  font-size: 1.08rem;
+  color: var(--muted);
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 1.6rem;
+  left: 6vw;
+  margin: 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hero {
+  position: relative;
+}
+
+.column > [data-reveal] > p {
+  color: #d5d8e6;
+  font-size: 1.05rem;
+}
+
+/* Headings whose words slide up */
+.split-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  margin-right: 0.25em;
+  padding-bottom: 0.08em;
+}
+
+.split-word > span {
+  display: inline-block;
+}
+
+/* Buttons */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1.6rem;
+}
+
+.button {
+  padding: 0.8rem 1.5rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--violet), #6fa8ff);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: filter 0.15s ease;
+}
+
+.button:hover {
+  filter: brightness(1.15);
+}
+
+.button-quiet {
+  background: var(--card);
+  border-color: var(--line);
+}
+
+/* Chips */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1.1rem;
+}
+
+.chips li {
+  padding: 0.3rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  font-size: 0.88rem;
+}
+
+.skill-set + .skill-set {
+  margin-top: 1.5rem;
+}
+
+.skill-set h3 {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* Cards with a light that follows the pointer */
+.glow-card {
+  --mx: 50%;
+  --my: 0%;
+  --rx: 0deg;
+  --ry: 0deg;
+  position: relative;
+  display: block;
+  padding: 1.2rem 1.35rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background:
+    radial-gradient(22rem circle at var(--mx) var(--my), rgb(139 123 255 / 0.16), transparent 60%),
+    var(--card);
+  backdrop-filter: blur(10px);
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.glow-card:hover {
+  border-color: rgb(139 123 255 / 0.55);
+}
+
+.glow-card > :last-child {
+  margin-bottom: 0;
+}
+
+.dates,
+.kind {
+  margin-bottom: 0.3rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mint);
+}
+
+/* Experience */
+.timeline {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1.4rem;
+  padding-left: 1.2rem;
+  border-left: 1px solid var(--line);
+}
+
+.timeline > li {
+  position: relative;
+}
+
+.timeline > li::before {
+  content: '';
+  position: absolute;
+  left: calc(-1.2rem - 5px);
+  top: 1.5rem;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 0 4px rgb(124 245 196 / 0.18);
+}
+
+.timeline h3 span {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.timeline ul {
+  display: grid;
+  gap: 0.3rem;
+  padding-left: 1.1rem;
+  list-style: disc;
+  font-size: 0.93rem;
+  color: #d5d8e6;
+}
+
+/* Projects */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
+  gap: 0.9rem;
+  margin-top: 1.4rem;
+}
+
+.project {
+  height: 100%;
+  text-decoration: none;
+}
+
+.project p {
+  font-size: 0.93rem;
+  color: #d5d8e6;
+}
+
+.project .tags {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.project h3 span {
+  color: var(--violet);
+}
+
+.subhead {
+  margin: 2rem 0 0.7rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.at-work {
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  color: #d5d8e6;
+}
+
+.at-work li {
+  padding: 0.7rem 1rem;
+  border-left: 2px solid var(--violet);
+  background: var(--card);
+  border-radius: 0 10px 10px 0;
+}
+
+.at-work strong {
+  display: block;
+  color: #fff;
+}
+
+/* Credentials */
+.certs {
+  margin: 1.4rem 0 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.certs li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0.2rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.certs .detail {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.education p:last-child {
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+/* Contact */
+.contact {
+  align-items: center;
+  text-align: center;
+}
+
+.contact .big {
+  font-size: clamp(3rem, 10vw, 7rem);
+}
+
+.contact .actions {
+  justify-content: center;
+}
+
+.mail {
+  font-size: clamp(1.1rem, 2.6vw, 1.6rem);
+  color: var(--mint);
+  text-underline-offset: 0.3em;
+  overflow-wrap: anywhere;
+}
+
+footer {
+  padding: 1.2rem 5vw;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+footer p {
+  margin: 0;
+}
+
+/* Tall screens (phones): the 3D shape sits at the top, so the text starts lower and gets a backdrop. */
+@media (max-aspect-ratio: 1/1) {
+  .topbar {
+    padding: 0.7rem 1rem;
+  }
+
+  .topbar nav {
+    max-width: calc(100vw - 5.2rem);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .topbar nav a {
+    padding: 0.3rem 0.6rem;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  .panel {
+    justify-content: flex-end;
+    padding: 42vh 1.1rem 2.5rem;
+  }
+
+  .panel-right {
+    align-items: stretch;
+  }
+
+  .scroll-hint {
+    display: none;
+  }
+
+  .contact {
+    justify-content: center;
+    padding-top: 30vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow-card {
+    transition: none;
+    transform: none;
+  }
+}
