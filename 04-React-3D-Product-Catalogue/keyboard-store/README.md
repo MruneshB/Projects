@@ -7,7 +7,7 @@ Keyline is a made-up brand. Nothing can be bought.
 ## What it shows
 
 - **Scroll-driven 3D:** the model moves to a new position and angle for every section of the page.
-- **Exploded view:** keycaps, switches, plate, circuit board and case separate while each one is explained.
+- **Exploded view:** keycaps, switches, plate, circuit board and case separate while each one is explained. Inside are 61 individual switches with stems and pins, a plate with a cut-out for each one, and a circuit board with pads, diodes, LEDs and a USB-C socket.
 - **Live colour picker:** change the case, keycap and accent colours on the model.
 - **Model built in code:** a Blender Python script generates the keyboard, so it can be rebuilt or changed at any time.
 - **Phone layout:** the keyboard keeps the top of the screen and the text moves below it.
@@ -41,7 +41,7 @@ Needs Blender 4.2 or newer.
 blender --background --python blender/build_keyboard.py -- public/keyboard.glb
 ```
 
-The layout table at the top of the script sets the key widths. The model is about 129 KB.
+The layout table at the top of the script sets the key widths. The model is about 216 KB (76 KB compressed). It is exported without normals; the site computes them when it loads.
 
 ## How it works
 
