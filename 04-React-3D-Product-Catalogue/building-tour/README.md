@@ -1,61 +1,75 @@
-# Lumen House: 3D building tour
+# Lumen House: scroll-in villa tour
 
-Scroll through the front door of a four-floor building, ride up the glass atrium one floor at a time, and finish on the roof terrace. Built with React and Three.js; the building is modelled in Blender by a Python script.
+A scroll-driven tour of a two-storey villa. You cross the garden, walk in through the glass
+doors and look around both floors, by day or by night.
 
-Lumen House is a made-up building. This is a demo: the booking form sends nothing and saves nothing.
+**This is a demo.** Lumen House is a made-up villa, and the booking form does not send or save anything.
 
-## What it shows
+## How it is made
 
-- **Scroll-driven camera:** the scroll position moves the camera along a route: up the path, through the door, into the lobby, then up through the café, the studio, the apartment and out onto the roof.
-- **Day and night:** a slider in the top bar fades the scene from noon to night. The sky, sunlight, room lamps and window glow all follow one number.
-- **Room hotspots:** each stop has two + buttons placed in the 3D room. They open a short note and are ordinary buttons, so they work with a keyboard.
-- **Lift buttons:** a column of floor buttons (G, 1, 2, 3, R) shows where you are and jumps to any floor.
-- **Booking dialog:** a "Book a visit" form in a native dialog, with a confirmation message.
-- **Phone layout:** on tall screens the text card moves to the bottom, the lens widens and the picture shifts up.
-- **Reduced motion:** smooth scrolling and entrance animations are turned off when the visitor's device asks for less motion.
+The villa is modelled in Blender by a Python script, then **ray-traced with Cycles**: real sun
+and sky, soft shadows, reflections in the glass, grass blades and leaves. The website does not
+draw 3D itself. It plays the rendered pictures as you scroll, which is why it looks like a
+render and still runs on any laptop or phone.
+
+- **Fly-in:** 24 frames from the garden to the front door, blended as you scroll.
+- **Rooms:** one picture per stop, pushed in slowly and cross-faded to the next.
+- **Day and night:** every picture is rendered twice. The slider blends the two sets.
+- **Hotspots:** the script works out where each point of interest falls in its picture, so the
+  + buttons stay pinned to the right object.
+
+## What you can do
+
+- Scroll through seven stops: garden, living room, kitchen, hall and stairs, bedroom, roof terrace, pool.
+- Jump between levels with the lift buttons (1, G, P).
+- Slide from afternoon to night.
+- Tap the + hotspots for details.
+- Fill in the "Book a visit" form (demo only).
 
 ## Tools
 
-| Tool | Used for |
+| Part | Tool |
 | --- | --- |
-| React 19, Vite | The page and the build |
-| Three.js, React Three Fiber, drei | The 3D scene, model loading, hotspots |
-| GSAP ScrollTrigger, Lenis | Entrance animations, smooth scrolling |
-| Blender 5 (Python) | Generating the building model |
-
-All of them are free and open source. No AI-generated images or video are used.
+| Model, materials, lighting | Blender 5.3 (Python, Cycles) |
+| Page | React 19, Vite 8 |
+| Scroll | Lenis, GSAP ScrollTrigger |
+| Picture playback | Plain `<canvas>` |
 
 ## Run it
 
-```
+```bash
 npm install
 npm run dev
 ```
 
-`npm run build` makes the production site in `dist`, and `npm run lint` checks the code.
+## Rebuild the pictures
 
-## Rebuild the model
+All geometry, materials and lights come from `blender/build_villa.py`. Rendering the full set
+(60 pictures) takes about an hour on a laptop processor.
 
-The model is not drawn by hand. `blender/build_building.py` places every wall, desk and plant, so the building can be changed by editing numbers:
-
+```bash
+blender --background --python blender/build_villa.py -- site public/views 0 72 1600
 ```
-blender --background --python blender/build_building.py -- public/building.glb
-```
 
-The model is about 92 KB and 5,700 triangles. It is exported without normals; the site computes them when it loads.
+Quick test stills at low quality:
+
+```bash
+blender --background --python blender/build_villa.py -- still renders hero,living 32 800 day,night
+```
 
 ## Files
 
 | File | What it holds |
 | --- | --- |
-| `src/data.js` | The floors, their text and hotspots, and the camera route |
-| `src/Scene.jsx` | The 3D scene: model, camera, lights, day and night, hotspots |
-| `src/App.jsx` | The page: cards, top bar, lift buttons, booking dialog, scroll tracking |
-| `src/styles.css` | All styling |
-| `blender/build_building.py` | The script that generates `public/building.glb` |
+| `blender/build_villa.py` | The whole villa: walls, glass, furniture, garden, lights, cameras |
+| `public/views/day`, `public/views/night` | Rendered pictures |
+| `public/views/hotspots.json` | Where each hotspot sits in its picture |
+| `src/data.js` | Text for every stop and hotspot |
+| `src/Stage.jsx` | Plays and blends the pictures on a canvas |
+| `src/App.jsx` | Page layout, scrolling, lift buttons, booking form |
 
 ## Limits
 
-- Checked in one Chromium browser at desktop and phone sizes. Not checked in Safari or Firefox, or on a real phone.
-- There are no shadows or textures, to keep the site light on basic graphics chips. Surfaces are flat colours.
-- The camera passes through the glass of the atrium on its way to the roof.
+- You follow a fixed route. You cannot look around freely, because the views are pre-rendered.
+- Between rooms the pictures cross-fade; only the fly-in is a true camera move.
+- The pictures total about 9 MB, loaded up front (night pictures load when you first use the slider).
