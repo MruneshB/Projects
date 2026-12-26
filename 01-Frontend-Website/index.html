@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wayfare | Travel booking demo</title>
+  <meta name="description" content="Wayfare is a travel booking demo built with plain HTML, CSS and JavaScript: search destinations, plan a trip and walk through a booking.">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      var root = document.documentElement, theme = null;
+      root.classList.add('js');
+      try { theme = localStorage.getItem('wayfare.theme'); } catch (e) {}
+      if (!theme) theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      root.dataset.theme = theme;
+    })();
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Wayfare home">
+        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="currentColor" opacity=".14"/><path d="M6 21 13 9l4 7 3-4 6 9z" fill="currentColor"/><circle cx="23" cy="9" r="2.4" fill="var(--coral)"/></svg>
+        <span>Wayfare</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span class="sr-only">Menu</span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <a href="#destinations">Destinations</a>
+        <a href="#planner">Trip planner</a>
+        <a href="#how">How it works</a>
+      </nav>
+
+      <div class="header-tools">
+        <label class="sr-only" for="currency">Currency</label>
+        <select id="currency" class="select select--small"></select>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-pressed="false" aria-label="Dark theme">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="icon-moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/><g class="icon-sun" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></g></svg>
+        </button>
+        <a class="trip-link" href="#planner">
+          <span>My trip</span>
+          <span id="trip-count" class="badge" aria-hidden="true">0</span>
+          <span id="trip-count-text" class="sr-only">0 stops</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Travel booking demo</p>
+          <h1>Find the place. <span>Plan the trip.</span></h1>
+          <p class="lead">Browse twelve destinations, check the weather there right now, and build a trip stop by stop.</p>
+
+          <form id="hero-search" class="search-card" role="search" aria-label="Search trips">
+            <div class="field field--grow">
+              <label for="s-where">Where to?</label>
+              <input id="s-where" name="where" type="search" list="where-list" placeholder="City, country or region" autocomplete="off">
+              <datalist id="where-list"></datalist>
+            </div>
+            <div class="field">
+              <label for="s-start">Start date</label>
+              <input id="s-start" name="start" type="date">
+            </div>
+            <div class="field field--narrow">
+              <label for="s-travellers">Travellers</label>
+              <input id="s-travellers" name="travellers" type="number" min="1" max="8" value="2" inputmode="numeric">
+            </div>
+            <button class="btn btn--primary" type="submit">Search</button>
+          </form>
+        </div>
+        <figure class="hero-art">
+          <div id="hero-scene" class="hero-scene"></div>
+          <figcaption id="hero-caption"></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="destinations" aria-labelledby="dest-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2 id="dest-title">Destinations</h2>
+          <p id="result-count" class="muted" role="status" aria-live="polite"></p>
+        </div>
+
+        <form id="filters" class="toolbar reveal" aria-label="Filter destinations">
+          <div class="field field--grow">
+            <label for="f-q">Search</label>
+            <input id="f-q" type="search" placeholder="Try &quot;beach&quot; or &quot;Japan&quot;" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="f-type">Landscape</label>
+            <select id="f-type" class="select"></select>
+          </div>
+          <div class="field">
+            <label for="f-budget">Budget per night: <output id="f-budget-out" for="f-budget"></output></label>
+            <input id="f-budget" type="range" min="50" max="250" step="10" value="250">
+          </div>
+          <div class="field">
+            <label for="f-sort">Sort by</label>
+            <select id="f-sort" class="select">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+              <option value="name">Name</option>
+            </select>
+          </div>
+          <fieldset class="chips">
+            <legend class="sr-only">Region</legend>
+            <div id="region-chips" class="chip-row"></div>
+          </fieldset>
+        </form>
+
+        <ul id="grid" class="grid" role="list"></ul>
+
+        <div id="empty" class="empty" hidden>
+          <h3>No destinations match</h3>
+          <p class="muted">Try a higher budget or a different region.</p>
+          <button id="reset-filters" class="btn" type="button">Reset filters</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="planner" aria-labelledby="planner-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2 id="planner-title">Trip planner</h2>
+          <p class="muted">Your trip is saved in this browser.</p>
+        </div>
+
+        <div class="planner reveal">
+          <div>
+            <ol id="trip-list" class="trip-list"></ol>
+            <div id="trip-empty" class="empty">
+              <h3>Your trip is empty</h3>
+              <p class="muted">Add a destination to start planning.</p>
+              <a class="btn" href="#destinations">Browse destinations</a>
+            </div>
+          </div>
+
+          <aside class="summary" aria-labelledby="summary-title">
+            <h3 id="summary-title">Summary</h3>
+            <div class="field">
+              <label for="trip-start">Start date</label>
+              <input id="trip-start" type="date">
+            </div>
+            <div class="field">
+              <label for="trip-travellers">Travellers</label>
+              <input id="trip-travellers" type="number" min="1" max="8" inputmode="numeric">
+            </div>
+            <dl class="totals">
+              <div><dt>Stops</dt><dd id="sum-stops">0</dd></div>
+              <div><dt>Nights</dt><dd id="sum-nights">0</dd></div>
+              <div class="totals-total"><dt>Total</dt><dd id="sum-total" aria-live="polite"></dd></div>
+            </dl>
+            <button id="book-btn" class="btn btn--primary btn--block" type="button" disabled>Book this trip</button>
+            <button id="clear-btn" class="btn btn--ghost btn--block" type="button" disabled>Clear trip</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section-head reveal"><h2 id="how-title">How it works</h2></div>
+        <ol class="how-grid">
+          <li class="how-card reveal"><span class="how-num" aria-hidden="true">1</span><h3>Search</h3><p>Filter by region, landscape and nightly budget. Results update as you type.</p></li>
+          <li class="how-card reveal"><span class="how-num" aria-hidden="true">2</span><h3>Plan</h3><p>Add stops, set the nights for each and put them in order. Dates and totals follow.</p></li>
+          <li class="how-card reveal"><span class="how-num" aria-hidden="true">3</span><h3>Book</h3><p>Walk through a three-step booking form and download your itinerary.</p></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>Wayfare is a demo project by Mrunesh Babar.</strong> No real bookings are made, prices are illustrative and nothing you type leaves your browser.</p>
+      <p class="muted">Weather data by <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a>. Exchange rates by <a href="https://frankfurter.dev/" rel="noopener">Frankfurter</a>. <span id="rates-note"></span></p>
+    </div>
+  </footer>
+
+  <dialog id="dest-dialog" class="dialog" aria-labelledby="dd-title">
+    <div class="dialog-inner">
+      <header class="dialog-head">
+        <div>
+          <p id="dd-meta" class="eyebrow"></p>
+          <h2 id="dd-title"></h2>
+        </div>
+        <button class="icon-btn" type="button" data-close aria-label="Close">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+
+      <div class="carousel" id="carousel" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Views of the destination">
+        <div class="carousel-viewport"><div class="carousel-track" id="carousel-track"></div></div>
+        <button class="carousel-btn carousel-btn--prev" type="button" data-dir="-1" aria-label="Previous view">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="carousel-btn carousel-btn--next" type="button" data-dir="1" aria-label="Next view">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="carousel-dots" id="carousel-dots"></div>
+        <p class="carousel-caption" id="carousel-caption" aria-live="polite"></p>
+      </div>
+
+      <div class="dd-body">
+        <div>
+          <p id="dd-blurb"></p>
+          <h3>Highlights</h3>
+          <ul id="dd-highlights" class="ticks"></ul>
+          <dl class="facts">
+            <div><dt>Best time to go</dt><dd id="dd-best"></dd></div>
+            <div><dt>From</dt><dd id="dd-price"></dd></div>
+          </dl>
+        </div>
+        <section class="weather" aria-labelledby="dd-weather-title">
+          <h3 id="dd-weather-title">Weather there now</h3>
+          <div id="dd-weather" aria-live="polite"></div>
+        </section>
+      </div>
+
+      <footer class="dialog-foot">
+        <button class="btn btn--ghost" type="button" data-close>Close</button>
+        <button id="dd-toggle" class="btn btn--primary" type="button">Add to trip</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <dialog id="booking-dialog" class="dialog dialog--narrow" aria-labelledby="booking-title">
+    <form id="booking-form" class="dialog-inner" novalidate>
+      <header class="dialog-head">
+        <h2 id="booking-title">Book your trip</h2>
+        <button class="icon-btn" type="button" data-close aria-label="Close">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+
+      <ol class="steps" id="booking-steps" aria-label="Booking progress">
+        <li>Trip</li><li>Traveller</li><li>Review</li><li>Done</li>
+      </ol>
+
+      <fieldset class="step" data-step="0">
+        <legend>Trip details</legend>
+        <div class="field-row">
+          <div class="field field--grow">
+            <label for="b-start">Start date</label>
+            <input id="b-start" name="start" type="date" required aria-describedby="b-start-err">
+            <p class="error" id="b-start-err" hidden></p>
+          </div>
+          <div class="field">
+            <label for="b-travellers">Travellers</label>
+            <input id="b-travellers" name="travellers" type="number" min="1" max="8" required inputmode="numeric" aria-describedby="b-travellers-err">
+            <p class="error" id="b-travellers-err" hidden></p>
+          </div>
+        </div>
+        <div id="b-itinerary" class="itinerary"></div>
+      </fieldset>
+
+      <fieldset class="step" data-step="1" hidden>
+        <legend>Lead traveller</legend>
+        <div class="field">
+          <label for="b-name">Full name</label>
+          <input id="b-name" name="name" type="text" required minlength="2" autocomplete="name" aria-describedby="b-name-err">
+          <p class="error" id="b-name-err" hidden></p>
+        </div>
+        <div class="field">
+          <label for="b-email">Email address</label>
+          <input id="b-email" name="email" type="email" required autocomplete="email" aria-describedby="b-email-err">
+          <p class="error" id="b-email-err" hidden></p>
+        </div>
+        <div class="field">
+          <label for="b-phone">Phone number (optional)</label>
+          <input id="b-phone" name="phone" type="tel" pattern="[0-9+\(\)\s\-]{7,18}" autocomplete="tel" aria-describedby="b-phone-err">
+          <p class="error" id="b-phone-err" hidden></p>
+        </div>
+        <div class="field">
+          <label for="b-notes">Special requests (optional)</label>
+          <textarea id="b-notes" name="notes" rows="3" maxlength="300"></textarea>
+        </div>
+        <div class="field field--check">
+          <input id="b-demo" name="demo" type="checkbox" required aria-describedby="b-demo-err">
+          <label for="b-demo">I understand this is a demo and no booking will be made</label>
+          <p class="error" id="b-demo-err" hidden></p>
+        </div>
+      </fieldset>
+
+      <fieldset class="step" data-step="2" hidden>
+        <legend>Review your trip</legend>
+        <div id="b-review"></div>
+      </fieldset>
+
+      <fieldset class="step step--done" data-step="3" hidden>
+        <legend class="sr-only">Booking confirmed</legend>
+        <div id="b-done" tabindex="-1"></div>
+      </fieldset>
+
+      <footer class="dialog-foot">
+        <button id="b-back" class="btn btn--ghost" type="button">Back</button>
+        <button id="b-next" class="btn btn--primary" type="submit">Continue</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <template id="card-template">
+    <li class="card">
+      <div class="card-art"></div>
+      <div class="card-body">
+        <p class="card-meta"><span class="tag" data-f="type"></span><span data-f="region"></span></p>
+        <h3 class="card-title"><button class="card-link" type="button" data-action="details"></button></h3>
+        <p class="card-blurb"></p>
+        <div class="card-foot">
+          <p class="price"><strong data-f="price"></strong><span>per person, per night</span></p>
+          <button class="btn btn--small" type="button" data-action="toggle" aria-pressed="false">Add to trip</button>
+        </div>
+      </div>
+    </li>
+  </template>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/scenes.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
