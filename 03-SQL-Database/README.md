@@ -83,7 +83,7 @@ psql -d stockroom_demo -v ON_ERROR_STOP=1 -f tests/tests.sql
 
 ## Tests
 
-`tests/tests.sql` holds 25 checks. Each prints `ok - ...` when it passes, and the first failure stops the script. It runs inside a transaction that is rolled back, so the data is untouched.
+`tests/tests.sql` holds 26 checks. Each prints `ok - ...` when it passes, and the first failure stops the script. It runs inside a transaction that is rolled back, so the data is untouched.
 
 ```
 NOTICE:  ok - every balance equals its ledger total
@@ -91,8 +91,19 @@ NOTICE:  ok - stock never went below zero at any point in history
 NOTICE:  ok - an order short on one line ships nothing and stays open
 NOTICE:  ok - ledger rows cannot be edited or deleted
 NOTICE:  ok - reordering creates a draft purchase order once, not twice
+NOTICE:  ok - every routine works when called from another schema
 ...
 ```
+
+## Two orders, one shelf
+
+Two sessions each tried to ship an order for all 51 units of the same product at the same moment. The second session waited for the first to commit, then was refused:
+
+```
+ERROR:  Insufficient stock for product 9 in warehouse 1: 0 on hand, 51 requested
+```
+
+One order shipped, the other stayed open, stock ended at 0 and the ledger still matched the balances.
 
 ## Index benchmark
 
@@ -100,22 +111,24 @@ NOTICE:  ok - reordering creates a draft purchase order once, not twice
 
 | | Without the index | With `idx_movements_product_warehouse_date` |
 |---|---|---|
-| Plan | Sequential scan, 400,767 rows discarded | Bitmap index scan |
-| Pages read | 12,382 | 96 |
-| Execution time, three runs | 24 to 36 ms | 0.4 to 1.2 ms |
+| Plan | Parallel sequential scan, 400,767 rows discarded | Bitmap index scan |
+| Pages read | 4,209 | 96 |
+| Execution time, three runs | 27 to 135 ms | 0.17 to 0.20 ms |
 
-Times were measured on PGlite, an embedded build of PostgreSQL 19. A regular server will give different figures, but the plans and page counts show the same effect.
+Measured on PostgreSQL 18.7 on a Windows laptop. The first run without the index was the slowest (135 ms); the next two took 27 to 28 ms. Your figures will differ, but the plans and page counts show the same effect.
 
 ## Design notes
 
 - **Ledger plus balance.** Summing the ledger on every sale would get slower as history grows. Keeping a balance row makes the check instant, and report 10 proves the two never drift apart.
 - **Two guards against overselling.** The trigger gives a clear error message; the `CHECK (on_hand >= 0)` constraint is the backstop if the trigger is ever changed.
 - **Locking.** Shipping locks the balance rows in product order, so two orders for the same products cannot deadlock.
+- **Pinned search path.** Every function and procedure sets `search_path = stockroom` for itself, so it behaves the same whichever schema the caller is using.
 - **Prices are copied onto order lines.** A later price change does not rewrite past sales.
 - **Margin uses current cost.** Reports value sales at each product's present unit cost, not the cost at the time of sale.
 
 ## Limits
 
-- Tested on PostgreSQL 19 through PGlite, with one connection. Behaviour under many simultaneous users has not been load-tested.
+- Tested on PostgreSQL 18.7 with `psql`, and on PGlite (an embedded build of PostgreSQL 19). Older versions have not been tried.
+- Concurrency was checked with two sessions racing for the same stock (see below), not with a load test.
 - Reorder levels are per product, applied to each warehouse that stocks it.
 - There are no user roles or row-level permissions.
