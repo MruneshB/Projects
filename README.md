@@ -1,18 +1,18 @@
 # Projects
 
-Projects by Mrunesh Babar across front end, back end, databases, Zoho and Salesforce.
+Projects by Mrunesh Babar across front end, back end, databases, mobile, Salesforce and Zoho.
 
-| # | Project | Tech | Status |
-|---|---------|------|--------|
-| 1 | [Wayfare: travel booking demo](./01-Frontend-Website) | HTML, CSS, JavaScript | Built |
-| 2 | [Expense Desk: expense and approval tracker](./02-Python-Backend) | Python, FastAPI, NiceGUI, SQLite | Built |
-| 3 | [Stockroom: inventory and order database](./03-SQL-Database) | SQL, PostgreSQL | Built |
-| 4 | [3D websites: keyboard store, villa tour, portfolio](./04-React-3D-Product-Catalogue) | React, Three.js, GSAP, Blender | Built |
-| 5 | [Pause: app usage warning app](./05-Flutter-App-Usage-Warning) | Flutter, Dart, Riverpod, Kotlin | Built |
-| 6 | [Zoho Project](./06-Zoho-Suite) | Catalyst, Creator, CRM, Analytics, Books | Planned |
-| 7 | [Salesforce Project](./07-Salesforce) | Sales Cloud, Service Cloud, LWC, Agentforce | Planned |
+| Area | Project | Tech | Live |
+|------|---------|------|------|
+| [Front End Projects](./Front%20End%20Projects) | [Wayfare: travel booking demo](./Front%20End%20Projects/Wayfare) | HTML, CSS, JavaScript | [Open](https://mruneshb.github.io/Projects/Front%20End%20Projects/Wayfare/) |
+| [Python Projects](./Python%20Projects) | [Expense Desk: expense and approval tracker](./Python%20Projects/Expense%20Desk) | Python, FastAPI, NiceGUI, SQLite | Runs locally |
+| [SQL Projects](./SQL%20Projects) | [Stockroom: inventory and order database](./SQL%20Projects/Stockroom) | SQL, PostgreSQL | Runs locally |
+| [React Projects](./React%20Projects) | [Lumen House: villa tour](./React%20Projects/Lumen%20House) | React, GSAP, Blender | [Open](https://mruneshb.github.io/Projects/React%20Projects/Lumen%20House/demo/) |
+| | [Keyline K60: 3D keyboard store](./React%20Projects/Keyline%20K60) | React, Three.js, GSAP, Blender | [Open](https://mruneshb.github.io/Projects/React%20Projects/Keyline%20K60/demo/) |
+| | [3D scroll-animated portfolio](./React%20Projects/3D%20Portfolio) | React, Three.js, GSAP | [Open](https://mruneshb.github.io/Projects/React%20Projects/3D%20Portfolio/demo/) |
+| [Flutter Projects](./Flutter%20Projects) | [Pause: a screen-time warning app](./Flutter%20Projects/Pause) | Flutter, Dart, Riverpod, Kotlin | [Open](https://mruneshb.github.io/Projects/Flutter%20Projects/Pause/demo/) |
+| [Salesforce Projects](./Salesforce%20Projects) | [Admin Projects](./Salesforce%20Projects/Admin%20Projects): StationInfo, University | Salesforce admin | |
+| | [Developer Projects](./Salesforce%20Projects/Developer%20Projects): Event Management App, Leave Tracker App | Apex, LWC | |
+| [Zoho Projects](./Zoho%20Projects) | Coming later | Catalyst, Creator, CRM, Analytics, Books | |
 
-## Earlier Salesforce work
-
-- [Developer Projects](./Developer%20Projects): Event Management App, Leave Tracker App and more
-- [Admin Projects](./Admin%20Projects)
+Expense Desk needs a Python server and Stockroom needs PostgreSQL, so neither can be hosted on GitHub Pages. Each README explains how to run it.
