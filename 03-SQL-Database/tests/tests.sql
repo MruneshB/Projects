@@ -214,4 +214,29 @@ BEGIN
     RAISE NOTICE 'ok - a price below cost and a malformed SKU are refused';
 END $$;
 
+-- ---------- Routines must not depend on the caller's search_path ----------
+
+SET LOCAL search_path TO pg_catalog;
+
+DO $$
+DECLARE
+    v_po int;
+    v_so int;
+BEGIN
+    INSERT INTO stockroom.purchase_orders (supplier_id, warehouse_id) VALUES (1, 1) RETURNING po_id INTO v_po;
+    INSERT INTO stockroom.purchase_order_lines VALUES (v_po, 1, 5, 420);
+    CALL stockroom.place_purchase_order(v_po);
+    CALL stockroom.receive_purchase_order(v_po);
+
+    INSERT INTO stockroom.sales_orders (customer_id, warehouse_id) VALUES (1, 1) RETURNING so_id INTO v_so;
+    INSERT INTO stockroom.sales_order_lines VALUES (v_so, 1, 1, 749);
+    CALL stockroom.ship_sales_order(v_so);
+
+    CALL stockroom.transfer_stock(1, 1, 2, 1);
+    PERFORM stockroom.record_stock_count(1, 1, 0);
+    PERFORM stockroom.raise_reorder_pos();
+    UPDATE stockroom.products SET unit_price = unit_price + 1 WHERE product_id = 1;
+    RAISE NOTICE 'ok - every routine works when called from another schema';
+END $$;
+
 ROLLBACK;
