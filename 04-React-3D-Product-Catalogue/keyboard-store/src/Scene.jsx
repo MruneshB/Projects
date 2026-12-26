@@ -1,6 +1,6 @@
 import { Environment, Lightformer, useGLTF } from '@react-three/drei'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import * as THREE from 'three'
 import { LAYERS } from './data.js'
 
@@ -10,7 +10,7 @@ const MODEL_URL = `${import.meta.env.BASE_URL}keyboard.glb`
 // x and y are fractions of the visible width and height; rot is in radians.
 const POSES = [
   { x: 0.2, y: -0.05, rot: [0.95, -0.45, 0.05], scale: 1.0 }, // hero
-  { x: 0.2, y: 0.0, rot: [0.42, 0.62, 0.0], scale: 0.72 }, // layers
+  { x: 0.2, y: -0.02, rot: [0.5, 0.62, 0.0], scale: 0.85 }, // layers
   { x: -0.22, y: 0.0, rot: [1.25, 0.0, 0.0], scale: 0.95 }, // configurator
   { x: 0.22, y: 0.0, rot: [0.3, -2.5, 0.0], scale: 0.9 }, // specs
   { x: 0.0, y: 0.18, rot: [0.8, 0.5, 0.0], scale: 0.8 }, // buy
@@ -29,22 +29,24 @@ function Keyboard({ scroll, colours }) {
   const { scene } = useGLTF(MODEL_URL)
   const { viewport } = useThree()
 
-  // Each part gets its own material so the colour picker can change it.
-  const parts = useMemo(() => {
-    const found = {}
+  // The file carries no normals (that keeps it small), so they are worked out once here.
+  // Un-sharing the corners first gives every face its own crisp, flat normal.
+  useLayoutEffect(() => {
     scene.traverse((node) => {
-      if (!node.isMesh) return
-      node.material = node.material.clone()
-      found[node.name] = node
+      if (!node.isMesh || node.geometry.userData.prepared) return
+      node.geometry = node.geometry.toNonIndexed()
+      node.geometry.computeVertexNormals()
+      node.geometry.userData.prepared = true
     })
-    return found
   }, [scene])
 
+  // The colour picker recolours materials by the names they were given in Blender.
   useEffect(() => {
-    parts.Case?.material.color.set(colours.case)
-    parts.Keycaps?.material.color.set(colours.keycaps)
-    parts.KeycapsAccent?.material.color.set(colours.accent)
-  }, [parts, colours])
+    const chosen = { CaseMat: colours.case, KeycapMat: colours.keycaps, AccentMat: colours.accent }
+    scene.traverse((node) => {
+      if (node.isMesh && chosen[node.material.name]) node.material.color.set(chosen[node.material.name])
+    })
+  }, [scene, colours])
 
   useFrame((state, delta) => {
     const { section, explode } = scroll.current
@@ -68,8 +70,10 @@ function Keyboard({ scroll, colours }) {
     g.rotation.y = lerp(g.rotation.y, lerp(from.rot[1], to.rot[1], t) + Math.sin(state.clock.elapsedTime * 0.5) * 0.04, ease)
     g.rotation.z = lerp(g.rotation.z, lerp(from.rot[2], to.rot[2], t), ease)
 
-    for (const [name, mesh] of Object.entries(parts)) {
-      mesh.position.y = lerp(mesh.position.y, (LIFT[name] ?? 0) * explode, ease)
+    // g.children[0] is the loaded model; its children are the layers. A layer with several
+    // materials is a group of meshes, so layers are moved as whole objects.
+    for (const layer of g.children[0].children) {
+      layer.position.y = lerp(layer.position.y, (LIFT[layer.name] ?? 0) * explode, ease)
     }
   })
 

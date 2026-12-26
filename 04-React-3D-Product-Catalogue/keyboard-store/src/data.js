@@ -5,11 +5,11 @@ export const PRODUCT = { name: 'Keyline K60', price: 8499 }
 // The layers of the keyboard, top to bottom, in the order they are explained on scroll.
 // `lift` is how far each part travels (in key units) when the keyboard is fully exploded.
 export const LAYERS = [
-  { part: 'Keycaps', title: 'Keycaps', text: 'Double-shot PBT, 1.5 mm thick. The legends never fade.', lift: 2.6 },
-  { part: 'Switches', title: 'Switches', text: 'Hot-swappable linear switches, lubed at the factory.', lift: 1.4 },
-  { part: 'Plate', title: 'Brass plate', text: 'A solid plate gives each key a firm, even landing.', lift: 0.4 },
-  { part: 'PCB', title: 'Circuit board', text: 'USB-C, 1000 Hz polling, and every key remappable.', lift: -0.5 },
-  { part: 'Case', title: 'Aluminium case', text: 'Machined from one block, then anodised.', lift: -1.5 },
+  { part: 'Keycaps', title: 'Keycaps', text: 'Double-shot PBT, 1.5 mm thick. The legends never fade.', lift: 3.0 },
+  { part: 'Switches', title: 'Switches', text: 'Hot-swappable linear switches, lubed at the factory.', lift: 1.7 },
+  { part: 'Plate', title: 'Brass plate', text: 'Every switch clips into its own cut-out for a firm, even landing.', lift: 0.5 },
+  { part: 'PCB', title: 'Circuit board', text: 'Hot-swap sockets, per-key diodes, USB-C and 1000 Hz polling.', lift: -0.6 },
+  { part: 'Case', title: 'Aluminium case', text: 'Machined from one block, then anodised.', lift: -1.9 },
 ]
 
 export const OPTIONS = {

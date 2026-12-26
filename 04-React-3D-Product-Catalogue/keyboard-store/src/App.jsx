@@ -105,6 +105,7 @@ export default function App() {
             duration: 0.8,
             stagger: 0.08,
             ease: 'power3.out',
+            clearProps: 'transform,opacity', // leave no inline styles behind
             scrollTrigger: { trigger: element, start: 'top 75%' },
           })
         })

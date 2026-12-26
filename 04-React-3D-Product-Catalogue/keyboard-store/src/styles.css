@@ -166,11 +166,12 @@ main,
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 0.15s ease;
+  /* Hover changes brightness, not transform: the scroll reveal animates transform. */
+  transition: filter 0.15s ease;
 }
 
 .button:hover {
-  transform: translateY(-2px);
+  filter: brightness(1.12);
 }
 
 .scroll-hint {
@@ -300,6 +301,15 @@ main,
   color: var(--muted);
   font-size: 0.85rem;
   text-align: center;
+}
+
+/* Wide screens: the text never grows into the half of the screen the keyboard uses. */
+@media (min-aspect-ratio: 1/1) {
+  .panel-left .copy,
+  .panel-right .copy,
+  .layers-pin .copy {
+    max-width: 44vw;
+  }
 }
 
 /* Phones: the keyboard keeps the top of the screen and the text moves below it. */
