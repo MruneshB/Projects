@@ -1,2 +1,18 @@
-# My-Projects
-I have prepared several Projects on Salesforce Development.
+# Projects
+
+Projects by Mrunesh Babar across front end, back end, databases, Zoho and Salesforce.
+
+| # | Project | Tech | Status |
+|---|---------|------|--------|
+| 1 | [Basic Front End Website](./01-Frontend-Website) | HTML, CSS, JavaScript | Planned |
+| 2 | [Backend Project](./02-Python-Backend) | Python | Planned |
+| 3 | [Database Project](./03-SQL-Database) | SQL | Planned |
+| 4 | [3D Product Catalogue](./04-React-3D-Product-Catalogue) | React | Planned |
+| 5 | [App Usage Warning](./05-Flutter-App-Usage-Warning) | Flutter | Planned |
+| 6 | [Zoho Project](./06-Zoho-Suite) | Catalyst, Creator, CRM, Analytics, Books | Planned |
+| 7 | [Salesforce Project](./07-Salesforce) | Sales Cloud, Service Cloud, LWC, Agentforce | Planned |
+
+## Earlier Salesforce work
+
+- [Developer Projects](./Developer%20Projects): Event Management App, Leave Tracker App and more
+- [Admin Projects](./Admin%20Projects)
