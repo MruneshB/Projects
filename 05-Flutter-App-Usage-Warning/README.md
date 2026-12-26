@@ -3,6 +3,8 @@
 Pause shows how long you have spent in each app today, lets you set a daily limit per app,
 and warns you as you get close to a limit and again when you pass it.
 
+![The Pause demo page: the app running inside a phone frame](docs/demo.png)
+
 One codebase, two builds:
 
 | Build | What it does |
