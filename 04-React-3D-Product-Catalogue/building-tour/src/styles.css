@@ -1,0 +1,450 @@
+:root {
+  --accent: #ffc46b;
+  --ink: #f4f1ea;
+  --muted: #b9c0cc;
+  --card: rgb(13 18 28 / 0.78);
+  --line: rgb(255 255 255 / 0.14);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background: #0a1020;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  line-height: 1.5;
+}
+
+h1,
+h2 {
+  margin: 0 0 0.4em;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 6vw, 4rem);
+}
+
+h2 {
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The 3D picture fills the screen and stays put while the page scrolls over it. */
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+.loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  color: var(--muted);
+}
+
+/* The page lets clicks fall through to the 3D hotspots, except on its own cards. */
+main {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.panel {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 5rem 5vw 2rem;
+}
+
+.panel + .panel {
+  margin-top: 45vh;
+}
+
+.card {
+  pointer-events: auto;
+  width: min(25rem, 38vw);
+  padding: 1.6rem 1.7rem;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+  backdrop-filter: blur(10px);
+}
+
+.card > :last-child {
+  margin-bottom: 0;
+}
+
+.eyebrow {
+  margin-bottom: 0.7rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.lede {
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+.small {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.facts li {
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.82rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.button {
+  padding: 0.75rem 1.3rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent);
+  color: #1a1305;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+
+.button:hover {
+  filter: brightness(1.1);
+}
+
+.button-quiet {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.button-small {
+  white-space: nowrap;
+  padding: 0.45rem 1rem;
+  font-size: 0.9rem;
+}
+
+:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* Top bar */
+.topbar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.8rem 5vw;
+  background: linear-gradient(rgb(10 16 32 / 0.6), transparent);
+}
+
+.brand {
+  white-space: nowrap;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #fff;
+  text-decoration: none;
+  text-shadow: 0 1px 8px rgb(0 0 0 / 0.5);
+}
+
+.demo-tag {
+  padding: 0.1rem 0.6rem;
+  border: 1px solid rgb(255 255 255 / 0.5);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  color: #fff;
+  background: rgb(13 18 28 / 0.5);
+}
+
+.daynight {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: auto;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+}
+
+.daynight input {
+  width: clamp(4rem, 12vw, 8rem);
+  accent-color: var(--accent);
+}
+
+/* Lift-style floor buttons */
+.lift {
+  position: fixed;
+  right: 1.2rem;
+  top: 50%;
+  z-index: 3;
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  transform: translateY(-50%);
+}
+
+.lift button {
+  width: 2.1rem;
+  height: 2.1rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lift button:hover {
+  color: #fff;
+}
+
+.lift .is-current {
+  background: var(--accent);
+  color: #1a1305;
+}
+
+/* Hotspots, placed in the 3D picture */
+.hotspot-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hotspot {
+  position: relative;
+  pointer-events: auto;
+}
+
+.hotspot button {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: rgb(13 18 28 / 0.75);
+  color: #fff;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 0 0 0 rgb(255 255 255 / 0.5);
+  animation: pulse 2.2s infinite;
+}
+
+.hotspot.is-open button {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #1a1305;
+  animation: none;
+}
+
+.hotspot.is-open button span {
+  transform: rotate(45deg);
+}
+
+.hotspot p {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 0.5rem);
+  width: 13rem;
+  margin: 0;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgb(13 18 28 / 0.92);
+  color: var(--ink);
+  font-size: 0.85rem;
+  transform: translateX(-50%);
+}
+
+.hotspot strong {
+  display: block;
+  color: var(--accent);
+}
+
+@keyframes pulse {
+  70% {
+    box-shadow: 0 0 0 12px rgb(255 255 255 / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(255 255 255 / 0);
+  }
+}
+
+/* Booking dialog */
+.booking {
+  width: min(24rem, calc(100vw - 2rem));
+  padding: 1.6rem;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #121826;
+  color: var(--ink);
+}
+
+.booking::backdrop {
+  background: rgb(5 8 16 / 0.6);
+  backdrop-filter: blur(3px);
+}
+
+.booking label {
+  display: grid;
+  gap: 0.3rem;
+  margin-bottom: 0.9rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.booking input,
+.booking select {
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #0c111c;
+  color: var(--ink);
+  font: inherit;
+  color-scheme: dark;
+}
+
+.booking .actions {
+  margin: 0.4rem 0 0;
+}
+
+footer {
+  position: relative;
+  z-index: 1;
+  padding: 1.2rem 5vw;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+  background: rgb(10 16 32 / 0.85);
+}
+
+footer p {
+  margin: 0;
+}
+
+/* Tall screens (phones): the card sits at the bottom, under the picture. */
+@media (max-aspect-ratio: 1/1) {
+  .panel {
+    align-items: flex-end;
+    padding: 5rem 1rem 1.2rem;
+  }
+
+  .card {
+    width: 100%;
+    padding: 1.1rem 1.2rem;
+  }
+
+  .card p {
+    margin-bottom: 0.7em;
+  }
+
+  .lift {
+    right: 0.5rem;
+    top: 38%;
+  }
+
+  .lift button {
+    width: 1.8rem;
+    height: 1.8rem;
+  }
+
+  .topbar {
+    gap: 0.5rem;
+    padding: 0.6rem 1rem;
+  }
+
+  .demo-tag {
+    display: none;
+  }
+
+  .brand {
+    font-size: 1rem;
+  }
+
+  .daynight {
+    padding: 0.25rem 0.5rem;
+  }
+
+  .daynight input {
+    width: 3.2rem;
+  }
+
+  .button-small {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+  }
+}
+
+/* Very narrow phones: the top bar is squeezed so the button stays on screen. */
+@media (max-width: 360px) {
+  .topbar {
+    gap: 0.35rem;
+    padding-inline: 0.6rem;
+  }
+
+  .brand {
+    font-size: 0.9rem;
+  }
+
+  .daynight input {
+    width: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hotspot button {
+    animation: none;
+  }
+}
