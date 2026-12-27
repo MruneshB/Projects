@@ -1,0 +1,20 @@
+{
+  "slate": [
+    {
+      "name": "balance-sheet",
+      "source": "bs-app"
+    },
+    {
+      "name": "income-expenditure",
+      "source": "pl-app"
+    }
+  ],
+  "functions": {
+    "targets": [
+      "bs-refresh-api",
+      "pl-refresh-api"
+    ],
+    "ignore": [],
+    "source": "functions"
+  }
+}

@@ -1,5 +1,10 @@
 # Zoho Projects
 
-**Status:** Planned
+| Project | Zoho products | Live |
+| --- | --- | --- |
+| [Trust Ledger: statutory reports from Zoho Books](./Trust%20Ledger) | Catalyst (functions, Connections, Slate), Books | [Open](https://mruneshb.github.io/Projects/Zoho%20Projects/Trust%20Ledger/demo/) |
 
-One solution connecting several Zoho products: Catalyst, Creator, CRM, Analytics and Books. To be built later.
+Trust Ledger builds a charitable trust's statutory Balance Sheet and Income & Expenditure
+Account from Zoho Books account balances. The demo runs on made-up data for a fictional trust.
+
+More to come: Creator, CRM and Analytics.

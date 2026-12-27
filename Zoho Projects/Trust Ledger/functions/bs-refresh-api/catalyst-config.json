@@ -1,0 +1,16 @@
+{
+  "deployment": {
+    "name": "bs-refresh-api",
+    "stack": "node18",
+    "type": "advancedio",
+    "env_variables": {
+      "BOOKS_ORG_ID": "",
+      "BOOKS_CONNECTION": "zoho_books",
+      "BOOKS_API_BASE": "https://www.zohoapis.in/books/v3",
+      "ALLOWED_ORIGINS": ""
+    }
+  },
+  "execution": {
+    "main": "index.js"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "bs-refresh-api",
+  "version": "1.0.0",
+  "description": "Balance Sheet leaves from Zoho Books",
+  "main": "index.js",
+  "dependencies": {
+    "zcatalyst-sdk-node": "latest"
+  }
+}

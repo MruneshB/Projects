@@ -1,0 +1,23 @@
+import { DEMO, OTHER_REPORT_URL, SOURCE_URL } from '../data/incomeExpenditure';
+
+// Strip across the top of the page: says plainly when the figures are sample
+// data, and links the two reports to each other.
+export default function DemoBar() {
+  return (
+    <nav className="demo-bar">
+      <span>
+        {DEMO ? (
+          <>
+            <strong>Demo.</strong> Sample data for a fictional trust. No real organisation or figure is shown.
+          </>
+        ) : (
+          <strong>Trust Ledger</strong>
+        )}
+      </span>
+      <span className="demo-links">
+        <a href={OTHER_REPORT_URL}>Balance Sheet →</a>
+        {DEMO && <a href={SOURCE_URL} target="_blank" rel="noopener noreferrer">View the code ↗</a>}
+      </span>
+    </nav>
+  );
+}

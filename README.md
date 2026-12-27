@@ -13,6 +13,6 @@ Projects by Mrunesh Babar across front end, back end, databases, mobile, Salesfo
 | [Flutter Projects](./Flutter%20Projects) | [Pause: a screen-time warning app](./Flutter%20Projects/Pause) | Flutter, Dart, Riverpod, Kotlin | [Open](https://mruneshb.github.io/Projects/Flutter%20Projects/Pause/demo/) |
 | [Salesforce Projects](./Salesforce%20Projects) | [Admin Projects](./Salesforce%20Projects/Admin%20Projects): StationInfo, University | Salesforce admin | |
 | | [Developer Projects](./Salesforce%20Projects/Developer%20Projects): Event Management App, Leave Tracker App | Apex, LWC | |
-| [Zoho Projects](./Zoho%20Projects) | Coming later | Catalyst, Creator, CRM, Analytics, Books | |
+| [Zoho Projects](./Zoho%20Projects) | [Trust Ledger: statutory reports from Zoho Books](./Zoho%20Projects/Trust%20Ledger) | Zoho Catalyst, Zoho Books, React | [Open](https://mruneshb.github.io/Projects/Zoho%20Projects/Trust%20Ledger/demo/) |
 
 Expense Desk needs a Python server and Stockroom needs PostgreSQL, so neither can be hosted on GitHub Pages. Each README explains how to run it.
