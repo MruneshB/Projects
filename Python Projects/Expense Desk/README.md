@@ -6,6 +6,35 @@ An expense claim and approval tracker written entirely in Python. FastAPI serves
 
 Expense Desk is a demo. The people, claims and amounts are made up.
 
+## The business problem
+
+In many small companies an expense claim is an email with a photo of a bill, tracked in a spreadsheet. Nobody can see where a claim is stuck. Large claims get paid on one manager's word. A rejected claim comes back with no reason. And the month's total keeps changing after finance has reported it, because late claims are still being added to a month that should be finished.
+
+## The solution
+
+Expense Desk gives each role one screen and puts the rules in the system instead of in people's memory:
+
+| Problem | What the app does |
+|---|---|
+| Claims get lost | Every claim has a status and a full history of who did what, and when |
+| Large claims need a second look | Claims above ₹5,000 go to finance after the manager approves |
+| Rejections without a reason | A rejection cannot be saved without one |
+| Managers seeing other teams | A manager sees and decides only their own team's claims |
+| Month totals that keep moving | Month-end close freezes a month; older months close automatically |
+
+## How it works
+
+```
+Browser screen (NiceGUI)  ┐
+                          ├─►  app/services.py  ─►  SQLite
+REST API (FastAPI)        ┘     the rules           app/db.py
+```
+
+1. A person signs in and receives a signed token that carries their role.
+2. The screens and the API both call the same functions in `app/services.py`. A rule such as "finance must approve above ₹5,000" is written once and applies to both.
+3. Each action checks the role and the claim's current stage, then writes the change and a history row in one transaction.
+4. A background job on the server closes finished months.
+
 ## What it does
 
 - **Employees** file expense claims and can withdraw one before it is reviewed.

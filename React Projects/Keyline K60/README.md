@@ -6,6 +6,22 @@ A scroll-animated product page for a mechanical keyboard. The keyboard is a real
 
 Keyline is a made-up brand. Nothing can be bought.
 
+## The business problem
+
+A hardware product sold online has to explain itself without a salesperson. Photographs cannot show what is inside a keyboard, which is exactly what its price depends on. Every colour option also needs its own photo shoot, and a small design change means shooting again.
+
+## The solution
+
+One 3D model does the work of the whole photo set:
+
+| The buyer asks | The page answers |
+|---|---|
+| What am I paying for? | The keyboard comes apart layer by layer while each part is explained |
+| How does it look in my colours? | A live colour picker changes the case, keycaps and accent on the model |
+| Can I see it from every side? | The model turns as the page scrolls |
+
+For the seller, a product change is a change to a script: the model is generated in code, so new variants need no studio. On a phone the model keeps the top of the screen and the text moves beneath it.
+
 ## What it shows
 
 - **Scroll-driven 3D:** the model moves to a new position and angle for every section of the page.

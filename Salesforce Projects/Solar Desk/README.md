@@ -6,6 +6,52 @@ A Salesforce design for a rooftop solar installer. Sales Cloud wins the deal, Se
 
 ![Quote builder](docs/quote-builder.png)
 
+## The business problem
+
+A rooftop solar installer typically runs sales in one tool, installations in a spreadsheet and support over the phone. The customer's story breaks at each hand-over:
+
+- A rep prices a system by hand, so quotes are slow and two reps quote differently.
+- When a deal is won, the installation team re-enters the details and the customer hears nothing until the crew arrives.
+- When something fails, the support desk does not know whether the system is under warranty.
+- Customers call to ask one question, "where is my installation?", which takes an agent to answer.
+
+## The solution
+
+One customer record that travels from enquiry to support, on Salesforce:
+
+| Problem | What Solar Desk does | Cloud |
+|---|---|---|
+| Slow, inconsistent quotes | A quote builder that prices the system, subsidy and payback as the rep configures it | Sales |
+| Details re-entered after the sale | Winning a quote creates the installation automatically | Sales to Service |
+| No view of delivery | Five installation stages, visible to sales, service and the customer | Service |
+| Unknown warranty position | Going live starts the warranty, and every case shows whether it is covered | Service |
+| Calls for routine questions | An agent answers status and warranty questions and books visits | Agentforce |
+
+Platform guides for this project:
+
+- [Sales Cloud guide](docs/sales-cloud-guide.md): leads, opportunities, products and quotes
+- [Service Cloud guide](docs/service-cloud-guide.md): cases, entitlements and response targets
+- [Lightning Web Components guide](docs/lwc-guide.md): how the screens are built
+- [Agentforce guide](docs/agentforce-guide.md): the agent, its topics and its actions
+
+## How it works
+
+Each screen is a Lightning Web Component. A component never talks to the database itself: it calls an Apex method, and the method reads or changes records.
+
+```
+Screen (LWC)  ──►  Apex controller  ──►  Records (Opportunity, Quote, Installation, Case)
+                                              │
+                          Flows and rules react to changes (create the installation,
+                          start the warranty, start the response clock)
+```
+
+1. A rep saves and wins a quote in the **Quote builder**.
+2. A flow creates the installation. The team completes its stages in **Installations**.
+3. Going live starts the warranty. Faults and requests arrive in **Cases** with a response clock.
+4. The **Assistant** answers routine questions and books visits through the same data.
+
+The [guide](https://mruneshb.github.io/Projects/Salesforce%20Projects/Solar%20Desk/demo/guide.html) covers the data model and automation in one page, and the four platform guides above go deeper.
+
 ## What is built, and what is described
 
 | Part | Status |

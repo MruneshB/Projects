@@ -6,6 +6,28 @@ A PostgreSQL database for a small distributor: products held in several warehous
 
 Stockroom is a demo. The companies, products and figures are made up.
 
+## The business problem
+
+A distributor's stock figure is only useful if it is right. When the rules sit in an application, or in a spreadsheet, they can be bypassed: two salespeople promise the same last units, an order ships half-complete, a balance is edited by hand and nobody can say how it reached its number. The cost is cancelled orders, emergency purchases and a stock count that never matches the system.
+
+## The solution
+
+Stockroom puts the rules in the database, where every application and every user has to obey them:
+
+| Problem | What the database does |
+|---|---|
+| Selling stock that is not there | An order ships completely or not at all; a short order waits as a backorder |
+| Two orders racing for the same units | Row locks make the second order wait, then refuse it if stock has gone |
+| Balances nobody can explain | Every change is a row in a ledger that cannot be edited or deleted |
+| Running out without warning | A view lists what is below its reorder level and a function raises the purchase orders |
+| Silent price changes | Price and cost changes are logged with old and new values |
+
+## How it works
+
+1. **Stock in.** Receiving a purchase order writes one ledger row per line. A trigger adds each row to the balance in `stock_levels`.
+2. **Stock out.** Shipping a sales order locks the balance rows it needs, checks every line, and only then writes the ledger rows. If one line is short, nothing is written.
+3. **Proof.** Report 10 compares every balance with the sum of its ledger rows. The test script runs the same check after every scenario.
+
 ## What it does
 
 - **Stock ledger:** every change in stock is a row in an append-only ledger. Balances are kept in step by a trigger.

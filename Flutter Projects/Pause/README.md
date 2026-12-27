@@ -16,6 +16,20 @@ One codebase, two builds:
 
 **Android APK:** [release/pause.apk](release/pause.apk)
 
+## The business problem
+
+Most people underestimate how long they spend on their phone. The built-in tools either hide the numbers in settings or lock an app outright when its time is up, which is abrupt enough that people switch the feature off. What is missing is a warning that arrives early enough to act on.
+
+A second problem is the developer's: a mobile app is hard to show. A reviewer has to install a file or sit in front of an emulator.
+
+## The solution
+
+- **Warn before the limit, not only at it.** Pause warns as a person approaches a limit (anywhere from 50% to 95% of it) and again when they pass it.
+- **Leave the person in control.** The "time's up" card offers **5 more minutes** or **I'm done**. Nothing is locked.
+- **Respect quiet hours.** No warnings during the hours a person chooses.
+- **Show the pattern.** A seven-day chart per app, with the limit drawn across it.
+- **Open in a browser.** The same Flutter code runs as a web demo inside a phone frame, so anyone can try the app from a link. The Android build reads real usage.
+
 ## Try the demo
 
 1. Open the live demo link.
@@ -31,7 +45,7 @@ One codebase, two builds:
 - **Warnings:** every warning raised, newest first.
 - **Settings:** light or dark theme, how early to warn (50% to 95% of a limit), and quiet hours.
 
-## How it is built
+## How it works
 
 | Part | Tool |
 | --- | --- |

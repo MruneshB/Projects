@@ -6,6 +6,25 @@ A one-page portfolio for Mrunesh Babar with a live 3D background. A glowing shap
 across the page as you scroll, changing size, colour and wobble for each section. In the
 skills section a ring of skill labels circles it.
 
+## The business problem
+
+A developer's portfolio usually reads like a list, and a visitor decides within seconds whether to keep reading. A front-end developer also has to show the skill, not only state it. Heavy 3D pages can do that, but they load slowly and often break on phones.
+
+## The solution
+
+The page is the proof of the skill it describes:
+
+- **It holds attention.** A 3D shape travels with the reader and changes for each section, so scrolling feels like progress.
+- **It stays light.** Everything in the scene is generated in code. There are no model or image files to download.
+- **It works for everyone.** There is a phone layout, and motion switches off for people who ask their device for less of it.
+
+## How it works
+
+1. A fixed 3D canvas sits behind the page content.
+2. Each section has a pose for the shape: position, size, colour and wobble.
+3. GSAP ScrollTrigger reports how far the reader has scrolled, and the shape is blended between the two nearest poses.
+4. Lenis smooths the scrolling so the motion follows the reader's hand.
+
 ## What it shows
 
 - **3D that follows the scroll:** one pose per section, blended smoothly between them.

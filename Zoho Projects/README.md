@@ -7,4 +7,4 @@
 Trust Ledger builds a charitable trust's statutory Balance Sheet and Income & Expenditure
 Account from Zoho Books account balances. The demo runs on made-up data for a fictional trust.
 
-More to come: Creator, CRM and Analytics.
+Platform guides: [Zoho Books](./Trust%20Ledger/docs/zoho-books-guide.md) and [Zoho Catalyst](./Trust%20Ledger/docs/zoho-catalyst-guide.md).

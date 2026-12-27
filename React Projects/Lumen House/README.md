@@ -7,7 +7,21 @@ doors and look around both floors, by day or by night.
 
 **This is a demo.** Lumen House is a made-up villa, and the booking form does not send or save anything.
 
-## How it is made
+## The business problem
+
+Developers sell homes to buyers who cannot visit: the buyer lives in another city, or the home is not built yet. A gallery of still pictures does not show how the rooms connect. Real-time 3D tours do, but they are heavy, slow to load and often fail on an ordinary phone, which is where most buyers first open the link.
+
+## The solution
+
+Lumen House is a walk-through that plays on any device, because the heavy work is done before the visitor arrives:
+
+- **A guided walk.** Scrolling carries the visitor from the garden, through the front door and around both floors, in the order a sales agent would show the home.
+- **Render quality without a graphics card.** The pictures are ray-traced once in Blender. The page only plays them.
+- **Day and night.** One slider answers "what is it like in the evening?".
+- **Details on demand.** Hotspots explain finishes and features where the visitor is looking.
+- **A next step.** The tour ends in a "Book a visit" form, which is where the developer gets a lead.
+
+## How it works
 
 The villa is modelled in Blender by a Python script, then **ray-traced with Cycles**: real sun
 and sky, soft shadows, reflections in the glass, grass blades and leaves. The website does not

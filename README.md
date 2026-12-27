@@ -16,4 +16,6 @@ Projects by Mrunesh Babar across front end, back end, databases, mobile, Salesfo
 | | [Developer Projects](./Salesforce%20Projects/Developer%20Projects): Event Management App, Leave Tracker App | Apex, LWC | |
 | [Zoho Projects](./Zoho%20Projects) | [Trust Ledger: statutory reports from Zoho Books](./Zoho%20Projects/Trust%20Ledger) | Zoho Catalyst, Zoho Books, React | [Open](https://mruneshb.github.io/Projects/Zoho%20Projects/Trust%20Ledger/demo/) |
 
+Every project's README explains the business problem, the solution and how it works. The Zoho and Salesforce projects also have platform guides: [Zoho Books](./Zoho%20Projects/Trust%20Ledger/docs/zoho-books-guide.md), [Zoho Catalyst](./Zoho%20Projects/Trust%20Ledger/docs/zoho-catalyst-guide.md), [Sales Cloud](./Salesforce%20Projects/Solar%20Desk/docs/sales-cloud-guide.md), [Service Cloud](./Salesforce%20Projects/Solar%20Desk/docs/service-cloud-guide.md), [Lightning Web Components](./Salesforce%20Projects/Solar%20Desk/docs/lwc-guide.md) and [Agentforce](./Salesforce%20Projects/Solar%20Desk/docs/agentforce-guide.md).
+
 Expense Desk needs a Python server and Stockroom needs PostgreSQL, so neither can be hosted on GitHub Pages. Each README explains how to run it.

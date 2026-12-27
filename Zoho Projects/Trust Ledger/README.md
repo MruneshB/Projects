@@ -16,6 +16,28 @@ accounts to statement lines.
 > ([sample-data/generate.mjs](sample-data/generate.mjs)). No real organisation's name,
 > account or figure is in this repository.
 
+## The business problem
+
+The trust's accountant keeps the books in Zoho Books, but the statutory statements cannot be printed from it. Each period someone exports the balances, regroups more than a hundred accounts into the statutory lines in a spreadsheet, and works out the fixed-asset schedules by hand. That takes time, and it goes wrong quietly: an account added during the year is left out of the grouping, and the statement stops matching the books. The difference is usually found at audit.
+
+## The solution
+
+| Problem | What Trust Ledger does |
+|---|---|
+| Regrouping accounts by hand each period | A saved mapping of accounts to statement lines, applied on every refresh |
+| Figures that are out of date | **Refresh from Books** pulls current balances through a Catalyst function |
+| "Where does this number come from?" | Click any figure to see the accounts behind it |
+| New accounts left out of the statement | Unmapped accounts are listed, and the balance check shows their effect |
+| Differences from the audited statement | Every line is compared with the signed figure and the gaps are explained |
+| Fixed-asset schedules built by hand | Additions, disposals and depreciation are worked out from account movements |
+
+The trustees and the auditor get the statement in the layout they must file, tied to the books, without waiting for a spreadsheet.
+
+Platform guides for this project:
+
+- [Zoho Books guide](docs/zoho-books-guide.md): what the project reads from Books and how
+- [Zoho Catalyst guide](docs/zoho-catalyst-guide.md): functions, Connections, Slate and deployment
+
 ## What it does
 
 - **Two reports.** Balance Sheet and Income & Expenditure Account, each for two years side by side, in the statutory layout.
@@ -26,7 +48,7 @@ accounts to statement lines.
 - **Refresh from Books.** One button pulls current balances through a Catalyst function.
 - **Export.** Excel workbook, or print to PDF on one landscape page.
 
-## How it is built
+## How it works
 
 ```
 Zoho Books  ──►  Catalyst functions  ──►  React apps on Catalyst Slate

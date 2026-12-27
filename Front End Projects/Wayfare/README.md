@@ -8,6 +8,31 @@ A travel booking website built with plain HTML, CSS and JavaScript. No framework
 
 Wayfare is a demo. No real bookings are made, prices are illustrative and nothing typed into the forms leaves the browser.
 
+## The business problem
+
+A small travel agency's website is often a brochure: a list of places and a phone number. A visitor cannot compare destinations, see a price in their own currency, or put a multi-stop trip together, so they leave or call with questions the site could have answered. Each enquiry then costs staff time before anyone knows whether the trip fits the budget.
+
+## The solution
+
+Wayfare takes a visitor from browsing to a complete booking request on one page:
+
+| The visitor needs to | Wayfare gives them |
+|---|---|
+| Narrow twelve destinations to a few | Search, region, landscape and budget filters that update as they type |
+| Know what a trip costs | A planner with dates and a running total, in their own currency |
+| Judge a destination | Pictures and the current weather there |
+| Ask for the booking | A three-step form that checks every field, then a downloadable itinerary |
+
+For the agency this means enquiries that arrive complete, with stops, nights, dates and budget already decided. The site is plain files with no server, so it can be hosted for free and loads quickly on a phone.
+
+## How it works
+
+1. `js/data.js` holds the destinations. `js/app.js` draws a card for each from an HTML `<template>`.
+2. Every filter change updates one filter state, and the list is redrawn from it.
+3. The trip planner keeps its stops in the browser's local storage, so a trip survives a reload. Dates and totals are recalculated from the stops each time.
+4. Weather and exchange rates come from two public services. If one cannot be reached, the page falls back to built-in values and carries on.
+5. The booking form validates one step at a time and only moves on when the step is correct.
+
 ## Features
 
 - **Search and filter:** text search, region chips, landscape, a nightly budget slider and sorting. Results update as you type.
@@ -18,7 +43,7 @@ Wayfare is a demo. No real bookings are made, prices are illustrative and nothin
 - **Light and dark themes:** follows the system setting and remembers a manual choice.
 - **Responsive and accessible:** mobile-first layout, keyboard support, visible focus, screen reader labels and reduced-motion support.
 
-## How it is built
+## Files
 
 | File | Purpose |
 |------|---------|
