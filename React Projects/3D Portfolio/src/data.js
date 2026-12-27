@@ -5,7 +5,6 @@ export const PROFILE = {
   role: 'Software Developer · Zoho · Salesforce',
   tagline: 'Building business tools that make work flow.',
   intro: 'Business applications, finance automation, reporting and integrations, shaped around real business needs.',
-  email: 'mruneshbabar7@gmail.com',
   linkedin: 'https://www.linkedin.com/in/mrunesh-babar',
   github: 'https://github.com/MruneshB',
 }

@@ -301,9 +301,6 @@ export default function App() {
           <div data-reveal>
             <p className="eyebrow">Have a project or opportunity?</p>
             <Split text="Let’s connect." className="big" />
-            <a className="mail" href={`mailto:${PROFILE.email}`}>
-              {PROFILE.email}
-            </a>
             <div className="actions">
               <a className="button" href={PROFILE.linkedin} target="_blank" rel="noreferrer">
                 LinkedIn ↗
