@@ -1,0 +1,60 @@
+<template>
+    <div class="layout">
+        <article class="slds-card slds-card_boundary chat">
+            <div class="slds-card__header top">
+                <h2 class="slds-card__header-title">Customer assistant</h2>
+                <div class="who">
+                    <label class="slds-form-element__label" for="customer">Signed in as</label>
+                    <div class="slds-select_container">
+                        <select id="customer" class="slds-select" onchange={handleCustomer}>
+                            <template for:each={customerOptions} for:item="option">
+                                <option key={option.value} value={option.value} selected={option.selected}>{option.label}</option>
+                            </template>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="log" role="log" aria-live="polite">
+                <template for:each={messages} for:item="message">
+                    <div key={message.key} class={message.className}>
+                        <p>{message.text}</p>
+                        <template lwc:if={message.action}>
+                            <p class="used">Action used: {message.action}</p>
+                        </template>
+                    </div>
+                </template>
+                <template lwc:if={thinking}>
+                    <div class="bubble bubble_agent typing">Working…</div>
+                </template>
+            </div>
+
+            <div class="suggest">
+                <template for:each={suggestions} for:item="text">
+                    <button key={text} type="button" class="chip" data-text={text} onclick={handleSuggestion}>{text}</button>
+                </template>
+            </div>
+
+            <div class="compose">
+                <label class="slds-assistive-text" for="message">Message</label>
+                <input id="message" class="slds-input" type="text" placeholder="Type a message" value={draft} oninput={handleDraft} onkeydown={handleKey} />
+                <button class="slds-button slds-button_brand" disabled={sendDisabled} onclick={handleSend}>Send</button>
+            </div>
+        </article>
+
+        <aside class="slds-card slds-card_boundary side">
+            <div class="slds-card__body slds-card__body_inner">
+                <h2 class="side-title">What this panel is</h2>
+                <p>On Salesforce this conversation is handled by an Agentforce agent. Its reasoning engine reads the message, chooses a topic and calls an action.</p>
+                <p>This page has no language model. Keyword rules choose the action, so the actions themselves can be tried here.</p>
+                <h3 class="side-sub">The agent's three actions</h3>
+                <ul class="acts">
+                    <li><strong>Get Installation Status</strong> reads the customer's installation and its stage.</li>
+                    <li><strong>Check Warranty</strong> compares the go-live date with the warranty term.</li>
+                    <li><strong>Book Service Visit</strong> creates a case, and only after the customer says yes.</li>
+                </ul>
+                <p class="tip">Book a visit here, then open the Cases tab: the new case is in the queue.</p>
+            </div>
+        </aside>
+    </div>
+</template>

@@ -1,0 +1,19 @@
+{
+  "name": "solar-desk-lwc",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "rollup -c",
+    "watch": "rollup -c -w"
+  },
+  "devDependencies": {
+    "@lwc/rollup-plugin": "^9.7.2",
+    "@lwc/synthetic-shadow": "^9.7.2",
+    "@rollup/plugin-replace": "^6.0.0",
+    "@rollup/plugin-terser": "^0.4.4",
+    "@salesforce-ux/design-system": "^2.26.0",
+    "lwc": "^9.7.2",
+    "rollup": "^4.0.0"
+  }
+}

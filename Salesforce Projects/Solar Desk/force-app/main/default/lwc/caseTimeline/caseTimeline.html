@@ -1,0 +1,60 @@
+<template>
+    <template lwc:if={loaded}>
+        <div class="layout">
+            <article class="slds-card slds-card_boundary">
+                <div class="slds-card__header"><h2 class="slds-card__header-title">Case queue</h2></div>
+                <ul class="list">
+                    <template for:each={rows} for:item="row">
+                        <li key={row.id}>
+                            <button type="button" class={row.className} data-id={row.id} aria-current={row.current} onclick={handleSelect}>
+                                <span class="subject">{row.subject}</span>
+                                <span class="sub">{row.sub}</span>
+                                <span class="chips"><span class={row.priorityClass}>{row.priority}</span><span class={row.slaClass}>{row.slaText}</span></span>
+                            </button>
+                        </li>
+                    </template>
+                </ul>
+            </article>
+
+            <template lwc:if={selected}>
+                <article class="slds-card slds-card_boundary">
+                    <div class="slds-card__body slds-card__body_inner">
+                        <h2 class="title">{selected.subject}</h2>
+                        <p class="sub">{selected.sub}</p>
+
+                        <div class="boxes">
+                            <div class="box"><span class={selected.slaClass}>{selected.slaText}</span><span class="box-note">{selected.target}</span></div>
+                            <div class="box"><span class={selected.warrantyClass}>{selected.warrantyText}</span><span class="box-note">Checked against the installation's go-live date</span></div>
+                        </div>
+
+                        <h3 class="section">History</h3>
+                        <ol class="timeline">
+                            <template for:each={selected.events} for:item="item">
+                                <li key={item.key} class={item.className}>
+                                    <p class="event-head"><strong>{item.who}</strong> · {item.kind} · {item.at}</p>
+                                    <p>{item.text}</p>
+                                </li>
+                            </template>
+                        </ol>
+
+                        <template lwc:if={selected.isOpen}>
+                            <div class="slds-form-element">
+                                <label class="slds-form-element__label" for="comment">Add a comment</label>
+                                <div class="slds-form-element__control">
+                                    <textarea id="comment" class="slds-textarea" rows="2" oninput={handleDraft}></textarea>
+                                </div>
+                            </div>
+                            <div class="actions">
+                                <button class="slds-button slds-button_neutral" disabled={commentDisabled} onclick={handleComment}>Add comment</button>
+                                <button class="slds-button slds-button_brand" disabled={busy} onclick={handleResolve}>Resolve case</button>
+                            </div>
+                        </template>
+                    </div>
+                </article>
+            </template>
+        </div>
+    </template>
+    <template lwc:else>
+        <div class="slds-box slds-theme_default empty">Loading…</div>
+    </template>
+</template>

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How Solar Desk works | Salesforce design guide</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+<style>
+  :root { --ink:#181818; --soft:#5c5c5c; --rule:#d8d8d8; --paper:#fff; --bg:#f3f3f3; --brand:#0176d3; --navy:#032d60; --tint:#eef4ff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { background:var(--navy); color:#fff; padding: 28px 0 32px; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+  header a { color:#fff; font-size:14px; }
+  h1 { font-size: 32px; line-height:1.2; margin: 10px 0 6px; }
+  header p { margin:0; opacity:.88; max-width: 62ch; }
+  nav { background:var(--paper); border-bottom:1px solid var(--rule); position: sticky; top:0; z-index:5; }
+  nav .wrap { display:flex; gap:18px; overflow-x:auto; padding-top:10px; padding-bottom:10px; white-space:nowrap; font-size:14px; }
+  a { color: #014486; }
+  h2 { font-size: 24px; margin: 44px 0 6px; scroll-margin-top: 60px; }
+  h3 { font-size: 17px; margin: 22px 0 4px; }
+  p { margin: 0 0 12px; }
+  .lead { color: var(--soft); margin-bottom: 16px; }
+  .flow { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin: 12px 0 8px; font-weight:600; font-size:14px; }
+  .flow b { padding:8px 12px; border:1px solid var(--brand); border-radius:6px; color:#014486; background:var(--paper); }
+  .flow i { font-style:normal; color:var(--soft); }
+  .card { background:var(--paper); border:1px solid var(--rule); border-radius:8px; padding:16px 18px; margin: 0 0 12px; }
+  .card h3 { margin-top:0; }
+  .tag { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:#014486; background:var(--tint); border-radius:10px; padding:1px 10px; margin-bottom:6px; }
+  .scroll { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; background:var(--paper); font-size:15px; margin: 8px 0 14px; }
+  th, td { border:1px solid var(--rule); padding:8px 10px; text-align:left; vertical-align:top; }
+  th { font-size:12px; letter-spacing:.05em; text-transform:uppercase; color:var(--soft); }
+  code { font: 14px/1.4 ui-monospace, Consolas, monospace; background:#e9e9e9; border-radius:3px; padding:1px 5px; }
+  pre { background:#1e1e1e; color:#eaeaea; border-radius:8px; padding:14px 16px; overflow-x:auto; font: 13.5px/1.5 ui-monospace, Consolas, monospace; margin: 8px 0 14px; }
+  pre code { background:none; padding:0; color:inherit; font:inherit; }
+  ul { margin: 0 0 12px; padding-left: 22px; }
+  li { margin-bottom: 4px; }
+  .note { background:#fff8e1; border:1px solid #e4c77a; border-radius:8px; padding:12px 16px; }
+  footer { margin: 48px 0 40px; color:var(--soft); font-size:14px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="./">← Back to the demo</a>
+    <h1>How Solar Desk works</h1>
+    <p>A Salesforce design for a rooftop solar installer: Sales Cloud wins the deal, Service Cloud looks after the system, Lightning Web Components are the screens, and an Agentforce agent answers customers.</p>
+  </div>
+</header>
+<nav><div class="wrap">
+  <a href="#scope">What is built</a><a href="#journey">The journey</a><a href="#data">Data model</a><a href="#screens">Screens</a><a href="#automation">Automation</a><a href="#agent">Agentforce</a><a href="#demo">Demo vs Salesforce</a><a href="#run">Run it</a>
+</div></nav>
+
+<div class="wrap">
+
+  <h2 id="scope">What is built, and what is described</h2>
+  <div class="note">
+    <p><strong>Built and running:</strong> the Lightning Web Components. The demo page compiles the same component folders a Salesforce org would receive, and runs them on sample data.</p>
+    <p style="margin:0"><strong>Described in this guide, not built:</strong> the objects, Apex classes, flows, service setup and the Agentforce agent. Nothing has been deployed to a Salesforce org.</p>
+  </div>
+
+  <h2 id="journey">The journey of one customer</h2>
+  <p class="lead">One customer record travels from first enquiry to after-sales support. Each step belongs to one part of Salesforce.</p>
+  <div class="flow"><b>Lead</b><i>→</i><b>Opportunity</b><i>→</i><b>Quote</b><i>→</i><b>Installation</b><i>→</i><b>Warranty</b><i>→</i><b>Case</b></div>
+  <div class="scroll"><table>
+    <tr><th>Step</th><th>What happens</th><th>Where</th></tr>
+    <tr><td>Lead</td><td>A homeowner asks for a rooftop system. The lead is assigned to a rep by city.</td><td>Sales Cloud</td></tr>
+    <tr><td>Opportunity</td><td>After the site survey the lead is converted. The opportunity holds the monthly bill and roof type.</td><td>Sales Cloud</td></tr>
+    <tr><td>Quote</td><td>The rep sizes the system and saves a quote with price, subsidy and payback.</td><td>Sales Cloud, <em>Quote builder</em> screen</td></tr>
+    <tr><td>Installation</td><td>Winning the quote creates an installation that moves through five stages.</td><td><em>Installations</em> screen</td></tr>
+    <tr><td>Warranty</td><td>Going live starts a five-year workmanship warranty.</td><td>Service Cloud entitlement</td></tr>
+    <tr><td>Case</td><td>Faults and requests become cases with a response target by priority.</td><td>Service Cloud, <em>Cases</em> screen</td></tr>
+    <tr><td>Self-service</td><td>The customer asks the agent for status, warranty or a visit.</td><td>Agentforce, <em>Assistant</em> screen</td></tr>
+  </table></div>
+
+  <h2 id="data">Data model</h2>
+  <p class="lead">Standard objects do most of the work. One custom object carries the installation.</p>
+  <div class="scroll"><table>
+    <tr><th>Object</th><th>Type</th><th>Used for</th><th>Key fields</th></tr>
+    <tr><td>Lead</td><td>Standard</td><td>Enquiry before the site survey</td><td>City, <code>Monthly_Bill__c</code></td></tr>
+    <tr><td>Account, Contact</td><td>Standard</td><td>The household and the person</td><td>Billing city</td></tr>
+    <tr><td>Opportunity</td><td>Standard</td><td>The deal</td><td>Stage, <code>Monthly_Bill__c</code>, <code>Roof_Type__c</code></td></tr>
+    <tr><td>Product, Price Book</td><td>Standard</td><td>Panels, inverters, batteries and their prices</td><td><code>Family</code>, <code>Watts__c</code>, <code>Price_Per_kW__c</code></td></tr>
+    <tr><td>Quote</td><td>Standard</td><td>One priced configuration</td><td><code>System_kW__c</code>, <code>Subsidy__c</code>, <code>Net_Price__c</code>, Status</td></tr>
+    <tr><td><code>Installation__c</code></td><td>Custom</td><td>Delivery of a won deal</td><td>Account (lookup), <code>Stage__c</code>, <code>Crew__c</code>, <code>Scheduled_Date__c</code>, <code>Go_Live_Date__c</code></td></tr>
+    <tr><td>Entitlement</td><td>Standard</td><td>The warranty</td><td>Start date, end date, Account</td></tr>
+    <tr><td>Case</td><td>Standard</td><td>Support requests</td><td>Priority, Status, <code>Installation__c</code> (lookup), Entitlement</td></tr>
+  </table></div>
+
+  <h2 id="screens">The four screens</h2>
+  <p class="lead">Each screen is one Lightning Web Component. It gets and changes data only through Apex methods.</p>
+
+  <div class="card">
+    <span class="tag">Sales Cloud</span>
+    <h3>Quote builder · <code>c-quote-builder</code></h3>
+    <p>The rep picks an open opportunity and configures the system. The price, subsidy and payback are recalculated in the browser on every change by the shared module <code>c/solarPricing</code>, so there is no wait. A battery with the wrong inverter blocks saving.</p>
+    <p>Saving creates a Quote. <em>Mark as won</em> closes the deal and fires a <code>quotewon</code> event, which the page uses to open the new installation.</p>
+    <p style="margin:0"><strong>Apex:</strong> <code>QuoteController.getOpportunities</code>, <code>getCatalog</code>, <code>getQuotes</code>, <code>saveQuote</code>, <code>markQuoteWon</code></p>
+  </div>
+  <div class="card">
+    <span class="tag">Sales to Service hand-over</span>
+    <h3>Installations · <code>c-installation-tracker</code></h3>
+    <p>Every installation with its stage: Site Survey, Permit &amp; Net Metering, Installation, Inspection, Live. The path is a small child component, <code>c-stage-path</code>, that receives the stages and the current position from its parent. Completing the last stage sets the go-live date, which starts the warranty.</p>
+    <p style="margin:0"><strong>Apex:</strong> <code>InstallationController.getInstallations</code>, <code>advanceStage</code></p>
+  </div>
+  <div class="card">
+    <span class="tag">Service Cloud</span>
+    <h3>Cases · <code>c-case-timeline</code></h3>
+    <p>The support queue. Each case shows a response clock (due, due soon, overdue) worked out from its priority, the customer's warranty position, and its history. An agent can add a comment or resolve the case.</p>
+    <p style="margin:0"><strong>Apex:</strong> <code>CaseController.getCases</code>, <code>addComment</code>, <code>resolveCase</code></p>
+  </div>
+  <div class="card">
+    <span class="tag">Agentforce</span>
+    <h3>Assistant · <code>c-agent-panel</code></h3>
+    <p>A browser stand-in for the customer-facing agent, so its three actions can be tried. It is not part of the Salesforce build: on the platform the conversation runs in the Agentforce chat that Salesforce provides.</p>
+    <p style="margin:0"><strong>Apex:</strong> <code>AgentActions.getInstallationStatus</code>, <code>checkWarranty</code>, <code>bookServiceVisit</code></p>
+  </div>
+
+  <h3>How a component talks to Salesforce</h3>
+<pre><code>import getInstallations from '@salesforce/apex/InstallationController.getInstallations';
+import advanceStage from '@salesforce/apex/InstallationController.advanceStage';
+
+async handleAdvance(event) {
+    const updated = await advanceStage({ installationId: event.currentTarget.dataset.id });
+    this.installations = this.installations.map((i) => (i.id === updated.id ? updated : i));
+    this.dispatchEvent(new ShowToastEvent({ title: 'Stage completed', variant: 'success' }));
+}</code></pre>
+  <p>The import names an Apex class and method. Salesforce turns it into a function that returns a promise. The component never builds a URL or handles a session.</p>
+
+  <h2 id="automation">Automation behind the screens</h2>
+  <div class="scroll"><table>
+    <tr><th>When</th><th>What runs</th><th>Tool</th></tr>
+    <tr><td>A lead is created</td><td>Assign it to the rep for that city</td><td>Lead assignment rule</td></tr>
+    <tr><td>A quote is saved with a battery and a string inverter</td><td>Block the save with a message</td><td>Validation rule on Quote</td></tr>
+    <tr><td>A quote is accepted</td><td>Set the opportunity to Closed Won and create the <code>Installation__c</code> record at Site Survey</td><td>Record-triggered flow</td></tr>
+    <tr><td>An installation reaches Live</td><td>Stamp the go-live date and create a five-year Entitlement on the account</td><td>Record-triggered flow</td></tr>
+    <tr><td>A case is created</td><td>Attach the entitlement and start the response milestone: 8 h high, 24 h medium, 72 h low</td><td>Entitlement process</td></tr>
+    <tr><td>A milestone is about to be missed</td><td>Notify the service lead and raise the priority</td><td>Milestone warning action</td></tr>
+  </table></div>
+  <p>The Apex controllers stay thin. They query with sharing enforced, return plain data shapes to the components, and leave record creation that follows a status change to the flows above, so an admin can change the process without a developer.</p>
+
+  <h2 id="agent">The Agentforce agent</h2>
+  <p class="lead">A service agent for customers, placed on the customer portal.</p>
+  <div class="scroll"><table>
+    <tr><th>Topic</th><th>The customer says</th><th>Action</th><th>Built with</th></tr>
+    <tr><td>Installation status</td><td>"Where is my installation?"</td><td>Get Installation Status</td><td>Invocable Apex, read only</td></tr>
+    <tr><td>Warranty</td><td>"Am I still covered?"</td><td>Check Warranty</td><td>Invocable Apex, read only</td></tr>
+    <tr><td>Service visit</td><td>"My inverter is not working"</td><td>Check Warranty, then Book Service Visit</td><td>Flow that creates a Case</td></tr>
+  </table></div>
+  <h3>Instructions given to the agent</h3>
+  <ul>
+    <li>Answer only from what an action returns. Never estimate a date or a warranty position.</li>
+    <li>Before booking a visit, say whether it is covered or chargeable, and wait for a clear yes.</li>
+    <li>Only read and change records of the signed-in customer. The actions take the customer from the session, not from the conversation.</li>
+    <li>Anything outside the three topics is passed to the service team as a case.</li>
+  </ul>
+  <p>The reasoning engine reads the message, picks the topic, fills in the action's inputs and writes the reply from the action's output. That step needs a language model, which is why the demo replaces it.</p>
+
+  <h2 id="demo">The demo compared with Salesforce</h2>
+  <div class="scroll"><table>
+    <tr><th>Part</th><th>On Salesforce</th><th>In the demo</th></tr>
+    <tr><td>Components</td><td>The folders in <code>force-app/main/default/lwc</code></td><td>The same folders, compiled by the open-source LWC compiler</td></tr>
+    <tr><td>Styling</td><td>Lightning Design System, loaded by the platform</td><td>The same stylesheet, bundled with the page</td></tr>
+    <tr><td>Data</td><td>Apex methods reading and writing records</td><td><code>demo-src/mocks/server.js</code>, sample records in memory</td></tr>
+    <tr><td>Toasts</td><td>Shown by the Lightning container</td><td>Shown by the page</td></tr>
+    <tr><td>Agent</td><td>Agentforce reasoning engine and chat</td><td>Keyword rules in <code>c-agent-panel</code></td></tr>
+    <tr><td>Automation</td><td>Flows, validation rule, entitlement process</td><td>The same outcomes written into the mock server</td></tr>
+  </table></div>
+  <p>The swap happens at build time. <code>rollup.config.js</code> points every <code>@salesforce/apex/…</code> import at the mock server, so the component code needs no demo-only branches.</p>
+  <p>Reloading the page resets the sample data. Every person and figure is invented, and the tariff, tax and subsidy rates are sample assumptions.</p>
+
+  <h2 id="run">Run it</h2>
+<pre><code>npm install
+npm run build      # writes the static site to demo/
+npm run watch      # rebuilds on every change</code></pre>
+  <p>Serve the <code>demo</code> folder with any static file server.</p>
+  <p>To use the components in an org, the objects, Apex classes and flows described above have to be created first, with the method names the components import. Then <code>sf project deploy start --source-dir force-app</code> deploys the components.</p>
+
+  <footer>Solar Desk is a portfolio project by Mrunesh Babar. <a href="https://github.com/MruneshB/Projects/tree/main/Salesforce%20Projects/Solar%20Desk">Source on GitHub</a></footer>
+</div>
+</body>
+</html>

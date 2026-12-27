@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Solar Desk | Lightning Web Components demo</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./slds.min.css" />
+    <style>
+      html { background: #f3f3f3; }
+      body { margin: 0; background: #f3f3f3; }
+      noscript { display: block; padding: 24px; font-family: system-ui, sans-serif; }
+      .demo-bar { background: #fff8e1; border-bottom: 1px solid #e4c77a; color: #3e2c00; font: 13px/1.5 system-ui, sans-serif; padding: 8px 16px; text-align: center; }
+      .demo-bar a { color: #014486; font-weight: 600; text-decoration: underline; margin-left: 10px; white-space: nowrap; }
+      #toasts { position: fixed; top: 12px; left: 0; right: 0; z-index: 9000; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; padding: 0 12px; }
+      #toasts .toast { min-width: 0; width: 100%; max-width: 480px; margin: 0; display: block; pointer-events: auto; }
+    </style>
+  </head>
+  <body class="slds-scope">
+    <div class="demo-bar">
+      Lightning Web Components running on sample data. No Salesforce org is behind this page.
+      <a href="./guide.html">How it works</a>
+      <a href="https://github.com/MruneshB/Projects/tree/main/Salesforce%20Projects/Solar%20Desk">Source</a>
+    </div>
+    <div id="toasts" aria-live="polite"></div>
+    <div id="app"></div>
+    <noscript>This demo needs JavaScript.</noscript>
+    <script src="./app.js"></script>
+  </body>
+</html>

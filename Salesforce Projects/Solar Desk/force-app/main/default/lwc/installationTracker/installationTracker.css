@@ -1,0 +1,20 @@
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+.stat { background: #fff; border: 1px solid #c9c9c9; border-radius: 6px; padding: 12px 16px; }
+.stat-value { display: block; font-size: 24px; font-weight: 700; line-height: 1.2; }
+.stat-label { color: #5c5c5c; font-size: 13px; }
+.card { margin: 0 0 12px; }
+.card_new { border-color: #0176d3; box-shadow: 0 0 0 1px #0176d3; }
+.head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.name { font-size: 16px; font-weight: 700; }
+.meta { color: #5c5c5c; font-size: 13px; }
+.when { text-align: right; }
+.when .meta { display: block; }
+.new-note { color: #014486; font-size: 13px; margin-top: 6px; }
+.path-wrap { margin: 16px 0 12px; }
+.foot { display: flex; justify-content: flex-end; }
+.empty { text-align: center; color: #5c5c5c; }
+@media (max-width: 560px) {
+    .when { text-align: left; }
+    .foot { justify-content: flex-start; }
+    .stat { padding: 10px; }
+}

@@ -1,0 +1,39 @@
+<template>
+    <header class="brand">
+        <div class="wrap brand-row">
+            <span class="logo" aria-hidden="true"></span>
+            <div>
+                <h1 class="app-name">Solar Desk</h1>
+                <p class="tagline">Rooftop solar: from quote to installation to support</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="wrap">
+        <div class="slds-tabs_default tabs">
+            <ul class="slds-tabs_default__nav" role="tablist">
+                <template for:each={tabs} for:item="tab">
+                    <li key={tab.id} class={tab.className} role="presentation">
+                        <a class="slds-tabs_default__link" href="#" role="tab" data-id={tab.id} aria-selected={tab.selected} tabindex={tab.tabindex} onclick={handleTab}>{tab.label}</a>
+                    </li>
+                </template>
+            </ul>
+        </div>
+        <p class="cloud">{cloud}</p>
+
+        <main>
+            <template lwc:if={showQuote}>
+                <c-quote-builder onquotewon={handleQuoteWon}></c-quote-builder>
+            </template>
+            <template lwc:if={showInstallations}>
+                <c-installation-tracker highlight-id={newInstallationId}></c-installation-tracker>
+            </template>
+            <template lwc:if={showCases}>
+                <c-case-timeline></c-case-timeline>
+            </template>
+            <template lwc:if={showAgent}>
+                <c-agent-panel></c-agent-panel>
+            </template>
+        </main>
+    </div>
+</template>

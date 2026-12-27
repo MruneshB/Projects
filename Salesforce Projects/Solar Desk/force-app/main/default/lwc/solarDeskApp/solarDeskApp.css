@@ -1,0 +1,12 @@
+:host { display: block; font-size: 14px; color: #181818; padding-bottom: 40px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+.brand { background: #032d60; color: #fff; padding: 14px 0; }
+.brand-row { display: flex; align-items: center; gap: 12px; }
+.logo { width: 36px; height: 36px; border-radius: 8px; background: #ffd45e radial-gradient(circle at 50% 50%, #ffd45e 0 32%, #0b5cab 34% 100%); flex: none; }
+.app-name { font-size: 20px; font-weight: 700; line-height: 1.2; }
+.tagline { font-size: 13px; opacity: 0.85; }
+.tabs { margin-top: 12px; }
+.slds-tabs_default__nav { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+.slds-tabs_default__nav::-webkit-scrollbar { display: none; }
+.slds-tabs_default__item { flex: none; }
+.cloud { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #5c5c5c; margin: 12px 0; }

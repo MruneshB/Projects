@@ -1,0 +1,43 @@
+<template>
+    <template lwc:if={loaded}>
+        <div class="stats">
+            <template for:each={stats} for:item="stat">
+                <div key={stat.label} class="stat"><span class="stat-value">{stat.value}</span><span class="stat-label">{stat.label}</span></div>
+            </template>
+        </div>
+
+        <template for:each={cards} for:item="card">
+            <article key={card.id} class={card.className}>
+                <div class="slds-card__body slds-card__body_inner">
+                    <div class="head">
+                        <div>
+                            <h2 class="name">{card.heading}</h2>
+                            <p class="meta">{card.id} · {card.place} · {card.crew}</p>
+                        </div>
+                        <div class="when">
+                            <span class="meta">{card.dateLabel}</span>
+                            <strong>{card.date}</strong>
+                        </div>
+                    </div>
+                    <template lwc:if={card.isNew}>
+                        <p class="new-note">Created from the quote you just marked as won.</p>
+                    </template>
+                    <div class="path-wrap">
+                        <c-stage-path stages={card.stages} current-index={card.stageIndex}></c-stage-path>
+                    </div>
+                    <div class="foot">
+                        <template lwc:if={card.live}>
+                            <span class="slds-badge slds-theme_success">{card.warranty}</span>
+                        </template>
+                        <template lwc:else>
+                            <button class="slds-button slds-button_neutral" data-id={card.id} disabled={card.busy} onclick={handleAdvance}>{card.buttonLabel}</button>
+                        </template>
+                    </div>
+                </div>
+            </article>
+        </template>
+    </template>
+    <template lwc:else>
+        <div class="slds-box slds-theme_default empty">Loading…</div>
+    </template>
+</template>

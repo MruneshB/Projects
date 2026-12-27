@@ -1,0 +1,38 @@
+.layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.layout .slds-card { margin: 0; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 16px 0 0; }
+.facts dt { font-size: 12px; color: #5c5c5c; }
+.facts dd { margin: 0; font-weight: 600; }
+.range { width: 100%; accent-color: #0176d3; }
+.hint { font-size: 13px; color: #5c5c5c; margin-top: 4px; }
+fieldset legend { float: none; display: block; width: 100%; }
+.choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.choice { text-align: left; background: #fff; border: 1px solid #c9c9c9; border-radius: 6px; padding: 10px 12px; cursor: pointer; font: inherit; color: inherit; }
+.choice:hover { border-color: #0176d3; }
+.choice:focus-visible { outline: 2px solid #0176d3; outline-offset: 2px; }
+.choice_on { border-color: #0176d3; box-shadow: inset 0 0 0 1px #0176d3; background: #eef4ff; }
+.choice-name { display: block; font-weight: 600; }
+.choice-detail { display: block; font-size: 12px; color: #5c5c5c; }
+.two-up { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.config-error { margin-top: 12px; border-radius: 4px; justify-content: flex-start; text-align: left; }
+.price { width: 100%; border-collapse: collapse; }
+.price th { font-weight: 400; text-align: left; padding: 5px 0; }
+.price td { text-align: right; padding: 5px 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.price .sum th, .price .sum td { border-top: 1px solid #c9c9c9; font-weight: 600; }
+.price .subsidy td { color: #2e844a; }
+.price .net th, .price .net td { border-top: 2px solid #181818; font-weight: 700; font-size: 18px; padding-top: 8px; }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+.tile { background: #f3f3f3; border-radius: 6px; padding: 10px; }
+.tile-label { display: block; font-size: 12px; color: #5c5c5c; }
+.tile-value { display: block; font-weight: 700; font-size: 16px; }
+.muted { color: #5c5c5c; font-weight: 400; }
+.empty { text-align: center; color: #5c5c5c; }
+.scroll { overflow-x: auto; }
+
+@media (max-width: 900px) {
+    .layout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+    .facts, .choices, .two-up { grid-template-columns: minmax(0, 1fr); }
+    .tiles { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,157 @@
+<template>
+    <template lwc:if={loaded}>
+        <template lwc:if={hasOpportunity}>
+            <div class="layout">
+                <article class="slds-card slds-card_boundary">
+                    <div class="slds-card__header">
+                        <h2 class="slds-card__header-title">Configure the system</h2>
+                    </div>
+                    <div class="slds-card__body slds-card__body_inner">
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label" for="opportunity">Opportunity</label>
+                            <div class="slds-form-element__control">
+                                <div class="slds-select_container">
+                                    <select id="opportunity" class="slds-select" onchange={handleOpportunity}>
+                                        <template for:each={opportunityOptions} for:item="option">
+                                            <option key={option.value} value={option.value} selected={option.selected}>{option.label}</option>
+                                        </template>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <dl class="facts">
+                            <div><dt>Customer</dt><dd>{opportunity.customerName}, {opportunity.city}</dd></div>
+                            <div><dt>Monthly electricity bill</dt><dd>{billLabel}</dd></div>
+                            <div><dt>Roof</dt><dd>{opportunity.roofType}</dd></div>
+                        </dl>
+
+                        <div class="slds-form-element slds-m-top_medium">
+                            <label class="slds-form-element__label" for="size">System size: <strong>{sizeLabel}</strong></label>
+                            <div class="slds-form-element__control">
+                                <input id="size" class="range" type="range" min={minKw} max={maxKw} step="0.5" value={systemKw} oninput={handleSize} />
+                            </div>
+                            <template lwc:if={showSuggestion}>
+                                <p class="hint">
+                                    This bill is covered by about {suggestedKw} kW.
+                                    <button class="slds-button" onclick={useSuggestion}>Use {suggestedKw} kW</button>
+                                </p>
+                            </template>
+                        </div>
+
+                        <fieldset class="slds-form-element slds-m-top_medium">
+                            <legend class="slds-form-element__legend slds-form-element__label">Panels</legend>
+                            <div class="choices">
+                                <template for:each={panelOptions} for:item="panel">
+                                    <button key={panel.id} type="button" class={panel.className} data-id={panel.id} aria-pressed={panel.pressed} onclick={handlePanel}>
+                                        <span class="choice-name">{panel.name}</span>
+                                        <span class="choice-detail">{panel.detail}</span>
+                                    </button>
+                                </template>
+                            </div>
+                        </fieldset>
+
+                        <div class="two-up slds-m-top_medium">
+                            <div class="slds-form-element">
+                                <label class="slds-form-element__label" for="inverter">Inverter</label>
+                                <div class="slds-form-element__control">
+                                    <div class="slds-select_container">
+                                        <select id="inverter" class="slds-select" onchange={handleInverter}>
+                                            <template for:each={inverterOptions} for:item="option">
+                                                <option key={option.value} value={option.value} selected={option.selected}>{option.label}</option>
+                                            </template>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="slds-form-element">
+                                <label class="slds-form-element__label" for="battery">Battery</label>
+                                <div class="slds-form-element__control">
+                                    <div class="slds-select_container">
+                                        <select id="battery" class="slds-select" onchange={handleBattery}>
+                                            <template for:each={batteryOptions} for:item="option">
+                                                <option key={option.value} value={option.value} selected={option.selected}>{option.label}</option>
+                                            </template>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <template lwc:if={configError}>
+                            <div class="slds-notify slds-notify_alert slds-alert_error config-error" role="alert">{configError}</div>
+                        </template>
+                    </div>
+                </article>
+
+                <article class="slds-card slds-card_boundary">
+                    <div class="slds-card__header">
+                        <h2 class="slds-card__header-title">Price</h2>
+                    </div>
+                    <div class="slds-card__body slds-card__body_inner">
+                        <table class="price">
+                            <tbody>
+                                <template for:each={lines} for:item="line">
+                                    <tr key={line.label}><th scope="row">{line.label}</th><td>{line.amount}</td></tr>
+                                </template>
+                                <tr class="sum"><th scope="row">System price</th><td>{grossLabel}</td></tr>
+                                <tr class="subsidy"><th scope="row">Subsidy</th><td>{subsidyLabel}</td></tr>
+                                <tr class="net"><th scope="row">Customer pays</th><td>{netLabel}</td></tr>
+                            </tbody>
+                        </table>
+
+                        <div class="tiles">
+                            <div class="tile"><span class="tile-label">Generation a year</span><span class="tile-value">{unitsLabel}</span></div>
+                            <div class="tile"><span class="tile-label">Saving a year</span><span class="tile-value">{savingLabel}</span></div>
+                            <div class="tile"><span class="tile-label">Payback</span><span class="tile-value">{paybackLabel}</span></div>
+                        </div>
+
+                        <button class="slds-button slds-button_brand slds-button_stretch slds-m-top_medium" disabled={saveDisabled} onclick={handleSave}>Save quote</button>
+                    </div>
+                </article>
+            </div>
+        </template>
+        <template lwc:else>
+            <div class="slds-box slds-theme_default empty">Every open opportunity has been won. Reload the page to reset the sample data.</div>
+        </template>
+
+        <article class="slds-card slds-card_boundary slds-m-top_medium">
+            <div class="slds-card__header">
+                <h2 class="slds-card__header-title">Quotes</h2>
+            </div>
+            <div class="slds-card__body slds-card__body_inner">
+                <template lwc:if={hasQuotes}>
+                    <div class="scroll">
+                        <table class="slds-table slds-table_bordered slds-table_cell-buffer">
+                            <thead>
+                                <tr><th scope="col">Quote</th><th scope="col">Customer</th><th scope="col">Size</th><th scope="col">Customer pays</th><th scope="col">Status</th><th scope="col"><span class="slds-assistive-text">Action</span></th></tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={quoteRows} for:item="quote">
+                                    <tr key={quote.id}>
+                                        <th scope="row">{quote.id}<span class="muted"> · {quote.created}</span></th>
+                                        <td>{quote.customerName}</td>
+                                        <td>{quote.size}</td>
+                                        <td>{quote.net}</td>
+                                        <td><span class={quote.badgeClass}>{quote.status}</span></td>
+                                        <td class="slds-text-align_right">
+                                            <template lwc:if={quote.open}>
+                                                <button class="slds-button slds-button_neutral" data-id={quote.id} disabled={busy} onclick={handleWon}>Mark as won</button>
+                                            </template>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                </template>
+                <template lwc:else>
+                    <p class="muted">No quotes yet. Save one above, then mark it as won to start an installation.</p>
+                </template>
+            </div>
+        </article>
+    </template>
+    <template lwc:else>
+        <div class="slds-box slds-theme_default empty">Loading…</div>
+    </template>
+</template>
