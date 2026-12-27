@@ -6,7 +6,7 @@ export const lines = {
     81173769.77,
     89560517.23
   ],
-  "Sch. K|||Admission fees": [
+  "Sch. K|||Enrolment fees": [
     5565097.12,
     6378512.71
   ],
@@ -34,7 +34,7 @@ export const lines = {
     1597225.47,
     1832553.66
   ],
-  "Sch. K|||Other income": [
+  "Sch. K|||Sundry receipts": [
     810606.98,
     905382.75
   ],
@@ -110,7 +110,7 @@ export const lines = {
     2387918,
     2552173.19
   ],
-  "Sch. J|||Teaching staff salaries": [
+  "Sch. J|||Pay of teaching staff": [
     69709810.15,
     77634934.97
   ],
@@ -122,7 +122,7 @@ export const lines = {
     2356377.91,
     2654181.43
   ],
-  "Sch. J|||Library books and periodicals": [
+  "Sch. J|||Library books and journals": [
     1551689.05,
     1694421.97
   ],
@@ -142,15 +142,15 @@ export const lines = {
     7007116.07,
     7847621.58
   ],
-  "Sch. J|||Non-teaching staff salaries": [
+  "Sch. J|||Pay of non-teaching staff": [
     15540013.58,
     17114799.48
   ],
-  "Sch. J|||Electricity, fuel and water": [
+  "Sch. J|||Power, fuel and water": [
     5141048.95,
     5560892.46
   ],
-  "Sch. J|||Repairs and maintenance": [
+  "Sch. J|||Upkeep of buildings and equipment": [
     4625350.41,
     5119645.8
   ],
@@ -158,7 +158,7 @@ export const lines = {
     4392370.21,
     4851293.06
   ],
-  "Sch. J|||Printing and stationery": [
+  "Sch. J|||Stationery and printing": [
     1035737.72,
     1115358.16
   ],
@@ -178,7 +178,7 @@ export const lines = {
     742502.01,
     793278.61
   ],
-  "Sch. J|||Miscellaneous expenses": [
+  "Sch. J|||Sundry expenses": [
     877650.26,
     514597.06
   ],

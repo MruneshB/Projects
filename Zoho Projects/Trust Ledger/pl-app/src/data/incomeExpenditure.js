@@ -19,13 +19,14 @@ export const BOOKS_ORG_ID = env.VITE_BOOKS_ORG_ID || '';
 export const BOOKS_APP_URL = (env.VITE_BOOKS_APP_URL || 'https://books.zoho.in/app').replace(/\/+$/, '');
 export const ACCESS_CODE = env.VITE_ACCESS_CODE || '';
 export const OTHER_REPORT_URL = env.VITE_OTHER_REPORT_URL || '../balance-sheet/';
+export const GUIDE_URL = env.VITE_GUIDE_URL || '../#how-it-works';
 export const SOURCE_URL = 'https://github.com/MruneshB/Projects/tree/main/Zoho%20Projects/Trust%20Ledger';
 export const FY_WINDOWS = { 2025: ['2024-04-01', '2025-03-31'], 2026: ['2025-04-01', '2026-03-31'] };
 
 export const KNOWN_DIFFERENCES = [
   'Audit Fees, FY 2025-26: the signed statement includes a provision of ₹4,50,000 that the auditors added after the books were closed. The signed Surplus is lower by the same amount.',
-  "Sch. 'J', FY 2024-25: the signed statement grouped Telephone and internet under Miscellaneous expenses. The mapping follows the current-year grouping, so the two lines differ by the same amount in opposite directions and the schedule total still ties.",
-  'Two accounts sit on a line of the opposite type and are deducted: Cost of Books and Uniforms Sold (from Canteen and bookshop income) and Recoveries - Breakage and Damage (from Repairs and maintenance). Open either line to see them marked.',
+  "Sch. 'J', FY 2024-25: the signed statement grouped Telephone and internet under Sundry expenses. The mapping follows the current-year grouping, so the two lines differ by the same amount in opposite directions and the schedule total still ties.",
+  'Two accounts sit on a line of the opposite type and are deducted: Cost of Books and Uniforms Sold (from Canteen and bookshop income) and Recoveries - Breakage and Damage (from Upkeep of buildings and equipment). Open either line to see them marked.',
 ];
 
 export const meta = {
@@ -133,10 +134,10 @@ export const scheduleJSpec = {
     {
       label: '(i) Teaching and academic expenses',
       items: [
-        J('Teaching staff salaries'),
+        J('Pay of teaching staff'),
         J('Visiting faculty fees'),
         J('Laboratory consumables'),
-        J('Library books and periodicals'),
+        J('Library books and journals'),
         J('Examination expenses'),
       ],
     },
@@ -147,16 +148,16 @@ export const scheduleJSpec = {
     {
       label: '(iii) Administration and upkeep',
       items: [
-        J('Non-teaching staff salaries'),
-        J('Electricity, fuel and water'),
-        J('Repairs and maintenance'),
+        J('Pay of non-teaching staff'),
+        J('Power, fuel and water'),
+        J('Upkeep of buildings and equipment'),
         J('Housekeeping and security'),
-        J('Printing and stationery'),
+        J('Stationery and printing'),
         J('Telephone and internet'),
         J('Travelling and conveyance'),
         J('Software and IT support'),
         J('Professional fees'),
-        J('Miscellaneous expenses'),
+        J('Sundry expenses'),
       ],
     },
     {
@@ -177,12 +178,12 @@ export const scheduleKSpec = {
   groups: [
     {
       label: 'Academic fees',
-      items: [K('Tuition fees'), K('Admission fees'), K('Examination fees'), K('Laboratory and library fees')],
+      items: [K('Tuition fees'), K('Enrolment fees'), K('Examination fees'), K('Laboratory and library fees')],
     },
     { label: 'Hostel and transport', items: [K('Hostel fees'), K('Transport fees')] },
     {
-      label: 'Other operating income',
-      items: [K('Canteen and bookshop (net of cost of goods sold)', 'Canteen and bookshop'), K('Hall and ground hire'), K('Other income')],
+      label: 'Canteen, bookshop and other receipts',
+      items: [K('Canteen and bookshop (net of purchases)', 'Canteen and bookshop'), K('Hall and ground hire'), K('Sundry receipts')],
     },
   ],
   less: K('Less : Fee concessions and freeships', 'Less: Fee concessions and freeships'),

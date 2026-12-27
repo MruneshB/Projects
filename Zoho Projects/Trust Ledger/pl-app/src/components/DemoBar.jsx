@@ -1,4 +1,4 @@
-import { DEMO, OTHER_REPORT_URL, SOURCE_URL } from '../data/incomeExpenditure';
+import { DEMO, OTHER_REPORT_URL, SOURCE_URL, GUIDE_URL } from '../data/incomeExpenditure';
 
 // Strip across the top of the page: says plainly when the figures are sample
 // data, and links the two reports to each other.
@@ -16,6 +16,7 @@ export default function DemoBar() {
       </span>
       <span className="demo-links">
         <a href={OTHER_REPORT_URL}>Balance Sheet →</a>
+        {DEMO && <a href={GUIDE_URL}>How it works</a>}
         {DEMO && <a href={SOURCE_URL} target="_blank" rel="noopener noreferrer">View the code ↗</a>}
       </span>
     </nav>

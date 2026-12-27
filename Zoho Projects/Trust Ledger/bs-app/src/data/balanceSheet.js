@@ -20,6 +20,7 @@ export const BOOKS_ORG_ID = env.VITE_BOOKS_ORG_ID || '';
 export const BOOKS_APP_URL = (env.VITE_BOOKS_APP_URL || 'https://books.zoho.in/app').replace(/\/+$/, '');
 export const ACCESS_CODE = env.VITE_ACCESS_CODE || '';
 export const OTHER_REPORT_URL = env.VITE_OTHER_REPORT_URL || '../income-expenditure/';
+export const GUIDE_URL = env.VITE_GUIDE_URL || '../#how-it-works';
 export const SOURCE_URL = 'https://github.com/MruneshB/Projects/tree/main/Zoho%20Projects/Trust%20Ledger';
 
 // Balance-sheet dates pulled on refresh. 2024 is needed only for the opening

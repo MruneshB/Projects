@@ -52,12 +52,13 @@ Design choices worth noting:
 ## Try the demo
 
 1. Open the [live demo](https://mruneshb.github.io/Projects/Zoho%20Projects/Trust%20Ledger/demo/) and pick a report.
-2. Click any figure to see the accounts behind it. Try **Other Income** on the Balance Sheet, or **Repairs and maintenance** in Schedule J, to see a netted account.
+2. Click any figure to see the accounts behind it. Try **Other Income** on the Balance Sheet, or **Upkeep of buildings and equipment** in Schedule J, to see a netted account.
 3. Look for amber dots: these are the lines where the sample "signed statement" differs from the books on purpose. **Show known differences** explains each one.
 4. On the Balance Sheet, read **Income & Expenditure Account: how it balances**.
 5. Use **Export** for Excel, or print to PDF.
 
 In the demo, **Refresh from Books** reloads the sample books. There is no Zoho Books organisation behind it.
+The demo page has a step-by-step guide: [How it works](https://mruneshb.github.io/Projects/Zoho%20Projects/Trust%20Ledger/demo/#how-it-works).
 
 ## Run it locally
 

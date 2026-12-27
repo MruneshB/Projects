@@ -19,6 +19,21 @@
   a.card h2 { margin:.4em 0 .3em; font-size:22px; font-weight:600; }
   a.card p { margin:0; color:var(--soft); font-size:15px; }
   a.card span { display:inline-block; margin-top:14px; font: 600 14px system-ui, sans-serif; color:var(--accent); }
+  h2.sec { font-size: 26px; font-weight:600; margin: 44px 0 6px; }
+  p.sub { color:var(--soft); margin:0 0 18px; }
+  ol.steps { list-style:none; padding:0; margin:0; counter-reset: s; }
+  ol.steps li { counter-increment: s; position:relative; padding: 14px 16px 14px 58px; margin: 0 0 10px; background:var(--paper); border:1px solid var(--rule); border-radius:8px; }
+  ol.steps li::before { content: counter(s); position:absolute; left:16px; top:14px; width:28px; height:28px; border-radius:50%; background:var(--accent); color:#fff; font: 600 14px/28px system-ui, sans-serif; text-align:center; }
+  ol.steps strong { display:block; font-size:17px; margin-bottom:2px; }
+  ol.steps span { color:var(--soft); font-size:15px; }
+  .flow { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin: 0 0 20px; font: 600 13px system-ui, sans-serif; }
+  .flow b { padding:8px 12px; border:1px solid var(--accent); border-radius:6px; color:var(--accent); background:var(--paper); }
+  .flow i { font-style:normal; color:var(--soft); }
+  .wrap-table { overflow-x:auto; }
+  table.ex { border-collapse:collapse; width:100%; background:var(--paper); font-size:15px; margin: 8px 0 6px; }
+  table.ex th, table.ex td { border:1px solid var(--rule); padding:8px 10px; text-align:left; }
+  table.ex th { font: 600 12px system-ui, sans-serif; letter-spacing:.06em; text-transform:uppercase; color:var(--soft); }
+  table.ex td.r { text-align:right; white-space:nowrap; }
   .note { padding:14px 16px; border-left:3px solid var(--accent); background:var(--paper); font-size:15px; color:var(--soft); }
   ul { padding-left: 20px; color:var(--soft); font-size:15.5px; }
   li { margin: 4px 0; }
@@ -54,6 +69,35 @@
     <li>A green or amber dot shows whether a figure ties to the signed statement.</li>
     <li>Export the statement to Excel, or print it to PDF.</li>
   </ul>
+
+  <h2 class="sec" id="how-it-works">How it works</h2>
+  <p class="sub">Zoho Books knows accounts. The statutory statement knows lines. The project joins the two.</p>
+
+  <div class="flow"><b>Zoho Books</b><i>→</i><b>Catalyst function</b><i>→</i><b>Account-to-line mapping</b><i>→</i><b>Report engine</b><i>→</i><b>Statement</b></div>
+
+  <ol class="steps">
+    <li><strong>Accounts are kept in Zoho Books</strong><span>Every transaction lands in an account with a code, a name and a balance, such as Fees Receivable or Stationery and Printing.</span></li>
+    <li><strong>A Catalyst function fetches the balances</strong><span>Two serverless functions call the Books Balance Sheet and Profit &amp; Loss report APIs through a Catalyst Connection, which holds the sign-in. Each returns a plain list of accounts and balances.</span></li>
+    <li><strong>A mapping assigns each account to one line</strong><span>The mapping file says which accounts make up each line of the statement. It is the only place that knows the trust's chart of accounts.</span></li>
+    <li><strong>The engine builds the statement</strong><span>It adds up each line in whole paise, deducts accounts that sit on the opposite side, works out fixed-asset additions, sales and depreciation from the movement in each account, and derives the surplus.</span></li>
+    <li><strong>Checks prove the result</strong><span>The Balance Sheet must balance, the surplus must equal Books' own net result, and any account left off the mapping is listed. Each figure is also compared with the signed statement.</span></li>
+    <li><strong>The page shows it</strong><span>React apps hosted on Catalyst Slate draw the statement, the drill-down behind every figure, and the Excel and PDF exports.</span></li>
+  </ol>
+
+  <h2 class="sec">One line, worked through</h2>
+  <p class="sub">"Other Income" under Income Outstanding on the Balance Sheet is made of three Books accounts.</p>
+  <div class="wrap-table">
+  <table class="ex">
+    <tr><th>Account</th><th>Type in Books</th><th>Effect on the line</th></tr>
+    <tr><td>17030 Fees Receivable</td><td>Asset</td><td class="r">added</td></tr>
+    <tr><td>17040 Grant Receivable</td><td>Asset</td><td class="r">added</td></tr>
+    <tr><td>33410 Unallocated Fee Receipts</td><td>Liability</td><td class="r">deducted</td></tr>
+  </table>
+  </div>
+  <p class="sub">Open the Balance Sheet and click that figure to see the same three accounts with their amounts.</p>
+
+  <h2 class="sec">What the demo leaves out</h2>
+  <p class="note">There is no Zoho Books organisation behind this page. The account list that a Catalyst function would return is bundled with the page as sample data, and <strong>Refresh from Books</strong> reloads it. Everything after that step, from the mapping to the checks, is the working code.</p>
 
   <footer><a href="https://github.com/MruneshB/Projects/tree/main/Zoho%20Projects/Trust%20Ledger">View the code on GitHub ↗</a></footer>
 </main>

@@ -131,14 +131,14 @@ for (const cls of ['imm', 'ff']) {
 // It agrees with the books except for three differences, put in on purpose so
 // the comparison columns have something to show:
 //   1. FY2026: an audit-fee provision the auditors added after the books closed.
-//   2. FY2025: telephone costs were grouped under miscellaneous expenses.
+//   2. FY2025: telephone costs were grouped under sundry expenses.
 //   3. Both years: the unmapped suspense account is shown under sundry credit
 //      balances; FY2025 retention money is shown under liabilities for expenses.
 const PROVISION = 45000000; // Rs 4,50,000.00
 const suspense = bs.find((a) => a.code === '33990').p;
 const retention = bs.find((a) => a.code === '33320').p;
 const tel = 'Sch. J|||Telephone and internet';
-const misc = 'Sch. J|||Miscellaneous expenses';
+const misc = 'Sch. J|||Sundry expenses';
 
 const plSigned = Object.fromEntries(Object.entries(plLine).map(([k, v]) => [k, [v[2025], v[2026]]]));
 plSigned['Face|||Audit Fees'][1] += PROVISION;

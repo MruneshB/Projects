@@ -7,7 +7,7 @@ export default {
     "41020",
     "41030"
   ],
-  "Sch. K|||Admission fees": [
+  "Sch. K|||Enrolment fees": [
     "41110"
   ],
   "Sch. K|||Examination fees": [
@@ -33,7 +33,7 @@ export default {
   "Sch. K|||Hall and ground hire": [
     "43110"
   ],
-  "Sch. K|||Other income": [
+  "Sch. K|||Sundry receipts": [
     "43210",
     "43220"
   ],
@@ -102,7 +102,7 @@ export default {
   "Transfer to Reserve|||(a) Scholarship Fund": [
     "52410"
   ],
-  "Sch. J|||Teaching staff salaries": [
+  "Sch. J|||Pay of teaching staff": [
     "53010",
     "53020",
     "53030",
@@ -115,7 +115,7 @@ export default {
     "53210",
     "53220"
   ],
-  "Sch. J|||Library books and periodicals": [
+  "Sch. J|||Library books and journals": [
     "53310",
     "53320"
   ],
@@ -134,17 +134,17 @@ export default {
     "54210",
     "54220"
   ],
-  "Sch. J|||Non-teaching staff salaries": [
+  "Sch. J|||Pay of non-teaching staff": [
     "55010",
     "55020",
     "55030"
   ],
-  "Sch. J|||Electricity, fuel and water": [
+  "Sch. J|||Power, fuel and water": [
     "55110",
     "55120",
     "55130"
   ],
-  "Sch. J|||Repairs and maintenance": [
+  "Sch. J|||Upkeep of buildings and equipment": [
     "55210",
     "55220",
     "55230",
@@ -154,7 +154,7 @@ export default {
     "55310",
     "55320"
   ],
-  "Sch. J|||Printing and stationery": [
+  "Sch. J|||Stationery and printing": [
     "55410"
   ],
   "Sch. J|||Telephone and internet": [
@@ -169,7 +169,7 @@ export default {
   "Sch. J|||Professional fees": [
     "55450"
   ],
-  "Sch. J|||Miscellaneous expenses": [
+  "Sch. J|||Sundry expenses": [
     "55490"
   ],
   "Sch. J|||Depreciation on buildings": [
